@@ -9,7 +9,7 @@
    6. The 30-second version for people in a hurry
    ========================================================= */
 import { playTune, projectName } from './tunes.js?v=22';
-import { GOATCOUNTER, EMAIL, CHANGELOG, STORIES, ASK, ASK_SUGGEST, ASK_FALLBACK, OCCASIONS } from './content.js?v=22';
+import { GOATCOUNTER, EMAIL, CHANGELOG, STORIES, ASK, ASK_SUGGEST, ASK_FALLBACK, OCCASIONS } from './content.js?v=23';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PIP_FACE = '<svg class="mini-pip" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="mp-body" cx="60" cy="62" r="44"/><ellipse class="mp-eye" cx="45" cy="56" rx="8" ry="11"/><ellipse class="mp-eye" cx="75" cy="56" rx="8" ry="11"/><circle class="mp-pupil" cx="46" cy="59" r="5"/><circle class="mp-pupil" cx="76" cy="59" r="5"/><path class="mp-mouth" d="M48 80q12 10 24 0"/></svg>';
@@ -304,12 +304,12 @@ export function initChapter(ctx) {
      6. The 30-second version
      ------------------------------------------------------- */
   const quickDlg = sheet('quickDlg', 'The 30-second version');
-  quickDlg.innerHTML = `<header class="sheet-head"><div><p class="sheet-kicker">The 30-second version</p><h2>Thrishank Kuntimaddi</h2><p>Frontend developer · UI/UX · Bengaluru, India</p></div>${closeBtn('the short version')}</header>`
+  quickDlg.innerHTML = `<header class="sheet-head"><div><p class="sheet-kicker">The 30-second version</p><h2>Thrishank Kuntimaddi</h2><p>Software engineer · Backend to frontend · Bengaluru, India</p></div>${closeBtn('the short version')}</header>`
     + '<div class="sheet-body quick-body">'
-    + '<p class="quick-lede">I design and build interfaces people enjoy using, and take products from the first sketch to a live release on web, Android and desktop. <b class="quick-open">Open to frontend and UI roles, freelance work and collaborations.</b></p>'
+    + '<p class="quick-lede">I build whole products, from the encrypted socket to the pixel you tap: real-time backends, end-to-end encryption, reinforcement learning and the interfaces on top. <b class="quick-open">Open to software engineering roles (backend, full-stack and frontend), freelance work and collaborations.</b></p>'
     + `<h3>Four projects, all live</h3><ul class="quick-list">${STORY_IDS.map((id) => { const s = STORIES[id]; return `<li><a href="${s.live}" target="_blank" rel="noopener"><b>${esc(s.name)}</b> ↗</a><span>${esc(s.line)}</span><button type="button" class="ask-chip" data-story="${id}">Story</button></li>`; }).join('')}</ul>`
     + '<p class="quick-also">Also: YorMenu, Interstellar, Ms. Minutes, Meditation, ClearMyMind and My Rovers, at <a class="ink-link" href="https://poelys.com" target="_blank" rel="noopener">poelys.com</a>.</p>'
-    + '<dl class="quick-dl"><div><dt>Stack</dt><dd>React 19, TypeScript, Next.js, Tailwind, Three.js, Node.js, WebSockets, PostgreSQL</dd></div><div><dt>Education</dt><dd>B.Tech, Computer Science (Data Science), MITS, 2025 · GPA 8.41</dd></div><div><dt>Recognition</dt><dd>IISF 2023 first prize · ImpactX 2024 second prize · Smart India Hackathon 2023, Level 3</dd></div></dl>'
+    + '<dl class="quick-dl"><div><dt>Stack</dt><dd>Node.js, Socket.IO, PostgreSQL, Redis, Docker, React 19, TypeScript, Three.js, PyTorch</dd></div><div><dt>Education</dt><dd>B.Tech, Computer Science (Data Science), MITS, 2025 · GPA 8.41</dd></div><div><dt>Recognition</dt><dd>IISF 2023 first prize · ImpactX 2024 second prize · Smart India Hackathon 2023, Level 3</dd></div></dl>'
     + '</div>'
     + `<footer class="sheet-foot"><a class="btn btn-gloss btn-sm" href="mailto:${EMAIL}">Email me</a><button class="btn btn-paper btn-sm" type="button" data-quick-resume>Resume</button><button class="btn btn-paper btn-sm" type="button" data-quick-tour>Take the full tour</button></footer>`;
   wireClose(quickDlg);

@@ -6,7 +6,7 @@
 import { loadSDK, loadAuth, OWNER, KINDS } from '../lib/firebase.js?v=2';
 import { loadEngine, toSVG, download, toText, resumeFontCSS } from '../lib/resume.js?v=1';
 import { SEED } from '../lib/resume-seed.js?v=1';
-import { initWebsite } from './website.js?v=4';
+import { initWebsite } from './website.js?v=5';
 import { initDevices, forgetThisDevice } from './devices.js?v=2';
 import { unlock, watchAway, lockOn, lockAvailable, setUpLock, removeLock } from './lock.js?v=1';
 import { initContent } from './content.js?v=2';
@@ -799,7 +799,7 @@ async function initFaq() {
     const s = await F.fs.getDoc(F.fs.doc(F.db, 'site', 'help'));
     faq = s.exists() ? JSON.parse(s.data().data) : [
       { q: 'Can I use your themes in my own project?', a: 'Yes. Every theme kit on the themes page is free: copy the prompt into your AI coding tool, or download the .css, .csv and .md files.' },
-      { q: 'Are you open to work?', a: 'Yes, frontend and UI roles, freelance work and collaborations. Send a message below or email me.' },
+      { q: 'Are you open to work?', a: 'Yes, software engineering roles (backend, full-stack and frontend), freelance work and collaborations. Send a message below or email me.' },
     ];
   } catch { faq = []; }
   drawFaq();

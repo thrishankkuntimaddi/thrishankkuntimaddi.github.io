@@ -3,8 +3,8 @@
    Saved to site/config as JSON (public read, owner write).
    ========================================================= */
 import { DEFAULTS, withDefaults, effective, encodePreview } from '../lib/site-config.js?v=5';
-import { STANDARD, BASE, LOOP, KITS, NAMES, isDarkWorld } from '../worlds.js?v=24';
-import { OCCASIONS } from '../content.js?v=22';
+import { STANDARD, BASE, LOOP, KITS, NAMES, isDarkWorld } from '../worlds.js?v=25';
+import { OCCASIONS } from '../content.js?v=23';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,7 +25,7 @@ const TEMPLATES = [
   { name: 'Weekends in Pixel', days: [0, 6], do: { world: 'pixel' } },
   { name: 'Calm at night', hours: [22, 6], do: { calm: true, edition: 'night' } },
   { name: 'Diwali week', from: '', to: '', do: { occasion: 'diwali', banner: 'Happy Diwali from me and Pip! ✨', pipSay: 'Happy Diwali!' } },
-  { name: 'Open to work', do: { banner: 'I’m open to frontend and UI roles. Say hi!', link: '#contact', linkText: 'Contact' } },
+  { name: 'Open to work', do: { banner: 'I’m open to software engineering roles. Say hi!', link: '#contact', linkText: 'Contact' } },
 ];
 
 // Standard design options (the site applies them in standard.js; keep the font ids in step)
@@ -76,7 +76,7 @@ function draw() {
   const lineHTML = (t, def) => esc(t || def).replace(/\*([^*]+)\*/g, '<em>$1</em>');
   const sample = (dark) => `<div class="std-tile${dark ? ' dark' : ''}" style="--seal:${accent};--f:${font[2]};--fw:${font[3]}">
       <p class="st-top"><i>TK</i><span>${esc([sd.city, sd.clock !== false ? '20:30' : '', sd.status].filter(Boolean).join(' · ') || 'Thrishank Kuntimaddi')}</span></p>
-      <p class="st-h">${lineHTML(sd.h2, 'I design and build *interfaces*')}<br>${lineHTML(sd.h3, 'that feel considered, end to end.')}</p>
+      <p class="st-h">${lineHTML(sd.h2, 'I build the *whole thing*')}<br>${lineHTML(sd.h3, 'from socket to pixel.')}</p>
       <p class="st-b"><b>Selected work ↓</b><u>Email me</u></p><small>${dark ? 'Night' : 'Day'}</small></div>`;
   const tiles = sd.tone === 'light' ? sample(false) : sd.tone === 'dark' ? sample(true) : sample(false) + sample(true);
   h.push(`<section class="card ws std-card"><h2>Standard design <small>the calm, premium look every visit opens on</small></h2><div class="card-body">
@@ -92,8 +92,8 @@ function draw() {
       <label class="f">Heading font<select data-p="standard.font">${FONTS.map(([v, n]) => opt(v, n, sd.font || 'instrument')).join('')}</select></label>
       <span></span>
     </div>
-    <div class="row">${field('standard.h2', sd.h2, 'Headline, line 1', 'maxlength="80" placeholder="I design and build *interfaces*"')}${field('standard.h3', sd.h3, 'Headline, line 2', 'maxlength="80" placeholder="that feel considered, end to end."')}</div>
-    <p class="legend">Put a word between stars, like <b>*interfaces*</b>, to set it in the accent italic. Empty = the default.</p>
+    <div class="row">${field('standard.h2', sd.h2, 'Headline, line 1', 'maxlength="80" placeholder="I build the *whole thing*"')}${field('standard.h3', sd.h3, 'Headline, line 2', 'maxlength="80" placeholder="from socket to pixel."')}</div>
+    <p class="legend">Put a word between stars, like <b>*whole thing*</b>, to set it in the accent italic. Empty = the default.</p>
     <p class="legend"><b>The line in the menu bar</b></p>
     <div class="row">${field('standard.status', sd.status, 'Status', 'maxlength="40" placeholder="Open to work"')}${field('standard.city', sd.city, 'City', 'maxlength="30" placeholder="Bengaluru"')}</div>
     <div class="row"><label class="f">Clock time zone<select data-p="standard.tz">${ZONES.map(([v, n]) => opt(v, n, sd.tz || 'Asia/Kolkata')).join('')}</select></label><span></span></div>
@@ -307,7 +307,7 @@ async function saveDraft() {
 function refreshSample() {
   const tiles = $('.std-tiles'); if (!tiles) return;
   const sd = cfg.standard, esc2 = (t, d) => esc(t || d).replace(/\*([^*]+)\*/g, '<em>$1</em>');
-  tiles.querySelectorAll('.st-h').forEach((el) => { el.innerHTML = `${esc2(sd.h2, 'I design and build *interfaces*')}<br>${esc2(sd.h3, 'that feel considered, end to end.')}`; });
+  tiles.querySelectorAll('.st-h').forEach((el) => { el.innerHTML = `${esc2(sd.h2, 'I build the *whole thing*')}<br>${esc2(sd.h3, 'from socket to pixel.')}`; });
   tiles.querySelectorAll('.st-top span').forEach((el) => { el.textContent = [sd.city, sd.clock !== false ? '20:30' : '', sd.status].filter(Boolean).join(' · ') || 'Thrishank Kuntimaddi'; });
 }
 export { DEFAULTS };

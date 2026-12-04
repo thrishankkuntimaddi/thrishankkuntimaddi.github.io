@@ -5,7 +5,7 @@
    two glitches change the colours and reveal a final scene, and the
    3D gravity scenes change with each section.
    ========================================================= */
-import { ALL, BASE, LOOP, KITS, NAMES, COPY, isLoopWorld, isDarkWorld, isDesigned } from './worlds.js?v=24';
+import { ALL, BASE, LOOP, KITS, NAMES, COPY, isLoopWorld, isDarkWorld, isDesigned } from './worlds.js?v=25';
 import { setWorldBg } from './worldbg.js?v=22';
 import { playTune, PROJECTS } from './tunes.js?v=22';
 import { load as loadSite, effective, mergePrefs } from './lib/site-config.js?v=5';
@@ -798,12 +798,12 @@ const resumeView = (() => {
 const game = (() => {
   const cv = $('#game'), g = cv.getContext('2d');
   const ROUNDS = [
-    { q: 'Catch my frontend stack', tab: 'skills', yes: ['React', 'TypeScript', 'Three.js', 'Tailwind', 'Vite', 'CSS', 'WebGL', 'Next.js', 'PWA'], no: ['Flash', 'jQuery UI', 'WordPress', 'Unity', 'PHP', 'Angular'] },
+    { q: 'Catch my stack', tab: 'skills', yes: ['Node.js', 'PostgreSQL', 'Redis', 'Socket.IO', 'Docker', 'React', 'TypeScript', 'PyTorch', 'Three.js'], no: ['Flash', 'jQuery UI', 'WordPress', 'Unity', 'PHP', 'Angular'] },
     { q: 'Catch what I built', tab: 'projects', yes: ['Oruinwan', 'Expense Tracker', 'SentinelFlight', 'LearnViaNotes', 'YorMenu', 'Interstellar', 'Ms. Minutes', 'Meditation'], no: ['Photoshop', 'Minecraft', 'WhatsApp', 'Excel', 'Spotify', 'Tetris'] },
     { q: 'Catch what powers my products', tab: 'experience', yes: ['WebSockets', 'Redis', 'Node.js', 'E2E encryption', 'OAuth 2.0', 'MongoDB', 'PostgreSQL', 'JWT'], no: ['COBOL', 'Fortran', 'Fax machine', 'Blockchain', 'Floppy disk', 'SAP'] },
     { q: 'Catch what is true about me', tab: 'awards', yes: ['IISF first prize', 'B.Tech 2025', 'Bengaluru', 'GPA 8.41', 'Poelys studio', 'ImpactX 2nd', 'Builds Oruinwan'], no: ['PhD', 'Lives in London', 'MBA', '20 years exp', 'Hates CSS'] },
   ];
-  const TOKENS = ['React', 'CSS', 'TS', 'WebGL', 'Vite', 'PWA', 'Node', 'UX', '3D', 'A11y'];
+  const TOKENS = ['Node', 'SQL', 'Redis', 'API', 'JWT', 'React', 'TS', 'ML', '3D', 'DSA'];
   const ROUND_SECS = 22, LIVES = 5, PX = '"Press Start 2P", "Space Mono", monospace';
   let mode = 'catch', W = 0, H = 0, last = 0, raf = 0, running = false, frame = 0, col = {}, lastUser = -1e9, auto = true, modeT = 0;
   let score = 0, streak = 0, lives = LIVES, over = 0, angry = 0, shake = 0, banner = 0, floats = [];
@@ -1198,7 +1198,7 @@ async function quickJump(ev) {
   // 2. fall. Pip tumbles in the middle the whole way; the universes rush past and Pip is redrawn in each one's style
   const faller = $('#fallPip'), flash = $('#fallFlash'), windows = $$('.project .window');
   // Every universe shows on the way down: the projects in their own, the rest as quick flashes in between.
-  const [inf, chap] = await Promise.all([import('./infinity.js?v=22').catch(() => null), import('./chapter.js?v=23').catch(() => null)]);
+  const [inf, chap] = await Promise.all([import('./infinity.js?v=22').catch(() => null), import('./chapter.js?v=24').catch(() => null)]);
   if (inf && !document.querySelector('link[data-inf]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'infinity.css?v=22'; l.dataset.inf = '1'; document.head.append(l); }
   const plan = fallPlan();
   faller.innerHTML = pip.querySelector('svg').outerHTML.replace('</svg>', `<g class="pip-wear">${chap?.PIP_WEAR || ''}</g>${inf?.EMO_SVG || ''}</svg>`);
@@ -1303,7 +1303,7 @@ $('#jumpBtn').addEventListener('click', quickJump);
    Ask Pip, seasons, stickers and the 30-second version.
    Loaded separately, so the site above never depends on it.
    --------------------------------------------------------- */
-import('./chapter.js?v=23').then((m) => m.initChapter({
+import('./chapter.js?v=24').then((m) => m.initChapter({
   root, $, $$, calm, say, pip, visits, PREFS, SITE, tourPause, snd, setMenu, audio: () => (soundOn ? actx : null),
   refreshTag: () => { $('#editionText').textContent = tagText(); },
   openResume: () => $('[data-resume]')?.click(),
