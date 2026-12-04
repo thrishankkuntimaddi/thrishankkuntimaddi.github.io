@@ -4,7 +4,7 @@
    ========================================================= */
 import { DEFAULTS, withDefaults, effective, encodePreview } from '../lib/site-config.js?v=5';
 import { STANDARD, BASE, LOOP, KITS, NAMES, isDarkWorld } from '../worlds.js?v=25';
-import { OCCASIONS } from '../content.js?v=23';
+import { OCCASIONS } from '../content.js?v=24';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

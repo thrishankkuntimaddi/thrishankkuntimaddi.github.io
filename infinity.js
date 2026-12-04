@@ -9,8 +9,8 @@
    portfolio surface on the way. Quiet generated music.
    Loaded only when needed; drawn on one 2D canvas.
    ========================================================= */
-import { STORIES, EMAIL } from './content.js?v=23';
-import { PIP_WEAR } from './chapter.js?v=25';
+import { STORIES, EMAIL } from './content.js?v=24';
+import { PIP_WEAR } from './chapter.js?v=26';
 
 const TAU = Math.PI * 2;
 const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
@@ -442,7 +442,7 @@ function makePieces() {
   const out = Object.values(STORIES).map((s) => ({ k: 'Project', h: s.name, p: s.line, n: `${s.numbers[0][0]} ${s.numbers[0][1]}`, href: s.live, cta: 'Open it ↗' }));
   out.push(
     { k: 'Award', h: 'First prize, IISF 2023', p: 'Young Scientist Conference, national level, for an autonomous flying copter for public safety.' },
-    { k: 'Award', h: 'Second prize, ImpactX 2024', p: 'A full-stack carbon footprint calculator, built in 24 hours against 100+ teams.' },
+    { k: 'Award', h: 'Second prize, ImpactX 2025', p: 'A full-stack carbon footprint calculator, built in 24 hours against 100+ teams.' },
     { k: 'Skill', h: 'React 19 · TypeScript · Three.js', p: 'Interfaces that feel good the hundredth time you open them, from the first sketch to a live release.' },
     { k: 'Skill', h: 'Real-time and secure', p: 'WebSockets at 45 ms p95, end-to-end encryption, OAuth and rotating JWTs.' },
     { k: 'Studio', h: 'Poelys', p: 'One studio, six products in orbit.', href: 'https://poelys.com', cta: 'poelys.com ↗' },

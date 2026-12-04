@@ -1198,7 +1198,7 @@ async function quickJump(ev) {
   // 2. fall. Pip tumbles in the middle the whole way; the universes rush past and Pip is redrawn in each one's style
   const faller = $('#fallPip'), flash = $('#fallFlash'), windows = $$('.project .window');
   // Every universe shows on the way down: the projects in their own, the rest as quick flashes in between.
-  const [inf, chap] = await Promise.all([import('./infinity.js?v=22').catch(() => null), import('./chapter.js?v=25').catch(() => null)]);
+  const [inf, chap] = await Promise.all([import('./infinity.js?v=22').catch(() => null), import('./chapter.js?v=26').catch(() => null)]);
   if (inf && !document.querySelector('link[data-inf]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'infinity.css?v=22'; l.dataset.inf = '1'; document.head.append(l); }
   const plan = fallPlan();
   faller.innerHTML = pip.querySelector('svg').outerHTML.replace('</svg>', `<g class="pip-wear">${chap?.PIP_WEAR || ''}</g>${inf?.EMO_SVG || ''}</svg>`);
@@ -1303,7 +1303,7 @@ $('#jumpBtn').addEventListener('click', quickJump);
    Ask Pip, seasons, stickers and the 30-second version.
    Loaded separately, so the site above never depends on it.
    --------------------------------------------------------- */
-import('./chapter.js?v=25').then((m) => m.initChapter({
+import('./chapter.js?v=26').then((m) => m.initChapter({
   root, $, $$, calm, say, pip, visits, PREFS, SITE, tourPause, snd, setMenu, audio: () => (soundOn ? actx : null),
   refreshTag: () => { $('#editionText').textContent = tagText(); },
   openResume: () => $('[data-resume]')?.click(),
