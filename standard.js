@@ -11,8 +11,10 @@
    (lib/live.js → 'tk:site'), without a refresh.
    ========================================================= */
 const root = document.documentElement;
+// The first one is the default; an id not listed here (like the old default "instrument") means it too.
 export const FONTS = {
-  instrument: { name: 'Instrument Serif', css: '"Instrument Serif", Georgia, serif', w: 400 },
+  geist: { name: 'Geist', css: '"Geist", system-ui, sans-serif', w: 400 },
+  'instrument-serif': { name: 'Instrument Serif', css: '"Instrument Serif", Georgia, serif', w: 400 },
   fraunces: { name: 'Fraunces', css: '"Fraunces", Georgia, serif', w: 400 },
   newsreader: { name: 'Newsreader', css: '"Newsreader", Georgia, serif', w: 400 },
   cormorant: { name: 'Cormorant Garamond', css: '"Cormorant Garamond", Georgia, serif', w: 500 },
@@ -25,11 +27,23 @@ const SECTIONS = ['portrait', 'facts', 'ticker', 'poelys', 'more', 'about', 'kin
 let cfg = {};
 
 const clock = document.getElementById('stdClock');
+// The hero's top line in Standard: status on the left, what I work on in the middle, city and local time on the right.
+// Shown only in this universe (standard.css), so the other universes never see it.
+const meta = document.createElement('div');
+meta.className = 'std-meta';
+meta.setAttribute('aria-hidden', 'true');
+meta.innerHTML = '<span class="sm-status"><i></i><b></b></span><span class="sm-focus">Backend · Real-time systems · Security</span><span class="sm-time"></span>';
+document.querySelector('.hero-copy')?.prepend(meta);
 let fmt = null;
 function tick() {
+  const place = `${cfg.city || ''}${fmt ? ` ${fmt.format(new Date())}` : ''}`.trim();
+  meta.querySelector('.sm-status b').textContent = cfg.status || '';
+  meta.querySelector('.sm-status').hidden = !cfg.status;
+  const zone = fmt && (cfg.tz || 'Asia/Kolkata') === 'Asia/Kolkata' ? ' IST' : '';
+  meta.querySelector('.sm-time').textContent = place ? place + zone : '';
   if (!clock) return;
   const bits = [];
-  if (cfg.city || fmt) bits.push(`${cfg.city || ''}${fmt ? ` ${fmt.format(new Date())}` : ''}`.trim());
+  if (place) bits.push(place);
   if (cfg.status) bits.push(cfg.status);
   clock.textContent = bits.join(' · ');
   clock.parentElement.hidden = !bits.length;
@@ -41,8 +55,8 @@ function apply(site) {
   cfg = { status: 'Open to work', city: 'Bengaluru', tz: 'Asia/Kolkata', clock: true, ...s, show: { ...(s.show || {}) } };
   // look
   if (/^#[0-9a-f]{6}$/i.test(cfg.accent || '')) root.style.setProperty('--std-seal', cfg.accent); else root.style.removeProperty('--std-seal');
-  const f = FONTS[cfg.font] || FONTS.instrument;
-  if (cfg.font && cfg.font !== 'instrument') { root.style.setProperty('--std-display', f.css); root.style.setProperty('--std-display-w', String(f.w)); }
+  const f = FONTS[cfg.font] || FONTS.geist;
+  if (f !== FONTS.geist) { root.style.setProperty('--std-display', f.css); root.style.setProperty('--std-display-w', String(f.w)); }
   else { root.style.removeProperty('--std-display'); root.style.removeProperty('--std-display-w'); }
   // tone, live (the first paint already used it, in index.html)
   if (!/[?&]tone=/.test(location.search)) {
@@ -86,4 +100,15 @@ if (matchMedia('(hover: hover)').matches) {
       win.style.setProperty('--my', `${(((e.clientY - r.top) / r.height) * 100).toFixed(1)}%`);
     }, { passive: true });
   });
+}
+
+// The nav reads light on the dark hero and turns into the frosted bar once the hero has scrolled away.
+const nav = document.querySelector('.nav');
+const hero = document.getElementById('hero');
+if (nav && hero) {
+  const stage = () => nav.classList.toggle('on-stage', root.dataset.world === 'standard' && hero.getBoundingClientRect().bottom > nav.offsetHeight);
+  addEventListener('scroll', stage, { passive: true });
+  addEventListener('resize', stage);
+  new MutationObserver(stage).observe(root, { attributes: true, attributeFilter: ['data-world'] });
+  stage();
 }

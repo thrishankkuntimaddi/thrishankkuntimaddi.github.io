@@ -30,13 +30,13 @@ const TEMPLATES = [
 
 // Standard design options (the site applies them in standard.js; keep the font ids in step)
 const FONTS = [ // id, name, CSS stack (single quotes: it goes into a style attribute), weight, Google Fonts axes
-  ['instrument', 'Instrument Serif', "'Instrument Serif', Georgia, serif", 400, 'ital@0;1'], ['fraunces', 'Fraunces', "'Fraunces', Georgia, serif", 400, 'ital,wght@0,400;1,400'],
+  ['geist', 'Geist (default)', "'Geist', system-ui, sans-serif", 400, 'wght@300..600'], ['instrument-serif', 'Instrument Serif', "'Instrument Serif', Georgia, serif", 400, 'ital@0;1'], ['fraunces', 'Fraunces', "'Fraunces', Georgia, serif", 400, 'ital,wght@0,400;1,400'],
   ['newsreader', 'Newsreader', "'Newsreader', Georgia, serif", 400, 'ital,wght@0,400;1,400'], ['cormorant', 'Cormorant Garamond', "'Cormorant Garamond', Georgia, serif", 500, 'ital,wght@0,500;1,500'],
   ['playfair', 'Playfair Display', "'Playfair Display', Georgia, serif", 600, 'ital,wght@0,600;1,600'], ['grotesk', 'Space Grotesk', "'Space Grotesk', system-ui, sans-serif", 500, 'wght@500'],
   ['sora', 'Sora', "'Sora', system-ui, sans-serif", 400, 'wght@400'], ['bricolage', 'Bricolage Grotesque', "'Bricolage Grotesque', system-ui, sans-serif", 700, 'wght@700']];
 const ACCENTS = [['', 'Vermilion', '#B8432A'], ['#2F4BB5', 'Ink blue', '#2F4BB5'], ['#2E6B4F', 'Forest', '#2E6B4F'], ['#6E3A73', 'Plum', '#6E3A73'], ['#A86F1C', 'Ochre', '#A86F1C'], ['#0E7C86', 'Teal', '#0E7C86'], ['#3A3A3A', 'Graphite', '#3A3A3A']];
 const ZONES = [['Asia/Kolkata', 'India (IST)'], ['Asia/Dubai', 'Dubai'], ['Asia/Singapore', 'Singapore'], ['Asia/Tokyo', 'Tokyo'], ['Europe/London', 'London'], ['Europe/Berlin', 'Berlin'], ['America/New_York', 'New York'], ['America/Los_Angeles', 'San Francisco'], ['Australia/Sydney', 'Sydney']];
-const SHOW = [['portrait', 'Portrait', 'Your photo with the TK seal.'], ['facts', 'Numbers', '6 live products · 5 platforms · 1,091 commits.'], ['ticker', 'Skills band', 'The quiet moving line of skills.'],
+const SHOW = [['portrait', 'Portrait', 'Your photo in the hero.'], ['facts', 'Numbers', '6 live products · 5 platforms · 1,091 commits.'], ['ticker', 'Skills band', 'The quiet moving line of skills.'],
   ['poelys', 'Poelys', 'Your studio section.'], ['more', 'More work', 'The index of smaller builds.'], ['about', 'About', 'Bio, spec sheet, recognition, path.'],
   ['kind', 'Kind words', 'Compliments you chose to show.'], ['resume', 'Resume', 'The tabbed resume near the end.'], ['quick', '“In a hurry?” links', 'The 30-second version and quick-read page.']];
 const SITE_URL = window.Capacitor?.isNativePlatform?.() || !/^https?:$/.test(location.protocol) ? 'https://thrishankkuntimaddi.web.app/' : new URL('../', location.href).href;
@@ -89,7 +89,7 @@ function draw() {
     <div class="ws-chips std-swatches">${ACCENTS.map(([v, n, hex]) => `<label class="ws-chip sw-chip" title="${n}"><input type="radio" name="stdAccent" data-p="standard.accent" value="${v}" ${(sd.accent || '') === v ? 'checked' : ''}><span><i style="background:${hex}"></i>${n}</span></label>`).join('')}
       <label class="ws-chip sw-chip" title="Your own colour"><input type="color" data-p="standard.accent" value="${accent}"><span><i style="background:${accent}"></i>Custom</span></label></div>
     <div class="row">
-      <label class="f">Heading font<select data-p="standard.font">${FONTS.map(([v, n]) => opt(v, n, sd.font || 'instrument')).join('')}</select></label>
+      <label class="f">Heading font<select data-p="standard.font">${FONTS.map(([v, n]) => opt(v, n, font[0])).join('')}</select></label>
       <span></span>
     </div>
     <div class="row">${field('standard.h2', sd.h2, 'Headline, line 1', 'maxlength="80" placeholder="I build the *whole thing*"')}${field('standard.h3', sd.h3, 'Headline, line 2', 'maxlength="80" placeholder="from socket to pixel."')}</div>
