@@ -99,7 +99,7 @@
   <link rel="stylesheet" href="style.css?v=24">
   <link rel="stylesheet" href="design.css?v=2">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="standard.css?v=5">
+  <link rel="stylesheet" href="standard.css?v=10">
 
   <script type="importmap">
     { "imports": {
@@ -200,6 +200,26 @@
     </section>
 
     <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Software engineer ★ Backend ★ Real-time systems ★ Node.js ★ PostgreSQL ★ Redis ★ End-to-end encryption ★ System design ★ React ★ TypeScript ★ Three.js ★ PyTorch ★ Web · Android · Desktop ★ </span><span>Software engineer ★ Backend ★ Real-time systems ★ Node.js ★ PostgreSQL ★ Redis ★ End-to-end encryption ★ System design ★ React ★ TypeScript ★ Three.js ★ PyTorch ★ Web · Android · Desktop ★ </span></div></div>
+
+    <!-- Standard only (standard.css): how one message moves through a system I built, box by box. -->
+    <div class="std-flow" id="flow" role="region" aria-labelledby="flowTitle">
+      <div class="wrap">
+        <header class="flow-head">
+          <p class="flow-kicker">How I build</p>
+          <h2 id="flowTitle">One message, <em>end to end.</em></h2>
+          <p class="flow-sub">The path a chat message takes through Oruinwan, the workspace I built. Every box below is a part I designed, wrote and run.</p>
+        </header>
+        <ol class="flow">
+          <li><span class="fl-n">01</span><b>Client</b><span class="fl-what">Where people type it</span><span class="fl-tech">React · Android · Desktop</span></li>
+          <li><span class="fl-n">02</span><b>Auth</b><span class="fl-what">Checks who is sending, every time</span><span class="fl-tech">JWT · OAuth 2.0 · 2FA</span></li>
+          <li><span class="fl-n">03</span><b>Realtime</b><span class="fl-what">Delivered live, on any server</span><span class="fl-tech">Socket.IO · Redis adapter</span></li>
+          <li><span class="fl-n">04</span><b>Events</b><span class="fl-what">Nothing lost if a server crashes</span><span class="fl-tech">Postgres outbox → Redis Streams</span></li>
+          <li><span class="fl-n">05</span><b>Storage</b><span class="fl-what">The single source of truth</span><span class="fl-tech">PostgreSQL · MongoDB · Redis</span></li>
+        </ol>
+        <p class="flow-lock"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span><b>Encrypted the whole way.</b> Each message is locked on the sender’s device (AES-256-GCM per conversation, keys wrapped per member with X25519), so the servers in between can’t read it.</span></p>
+      </div>
+    </div>
 
     <!-- ============ 01 PROJECTS ============ -->
     <section id="work" class="section">
@@ -699,6 +719,6 @@
   <script type="module" src="lib/contact.js?v=1"></script>
   <script type="module" src="lib/live.js?v=5"></script>
   <script type="module" src="lib/contrast.js?v=2"></script>
-  <script type="module" src="standard.js?v=3"></script>
+  <script type="module" src="standard.js?v=4"></script>
 </body>
 </html>

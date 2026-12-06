@@ -112,3 +112,32 @@ if (nav && hero) {
   new MutationObserver(stage).observe(root, { attributes: true, attributeFilter: ['data-world'] });
   stage();
 }
+
+// Poelys orbit: spread the products over two rings, evenly, offset so neighbours never collide.
+// Runs again when the Studio's content rebuilds the list (lib/content-live.js).
+const orbit = document.querySelector('#poelys .worlds ul');
+function placeOrbit() {
+  if (!orbit) return;
+  const lis = [...orbit.children];
+  const inner = lis.filter((_, i) => i % 2 === 0), outer = lis.filter((_, i) => i % 2 === 1);
+  [[inner, '1', -90], [outer, '2', -90 + 180 / Math.max(outer.length, 1)]].forEach(([ring, r, start]) => {
+    ring.forEach((li, i) => { li.dataset.ring = r; li.style.setProperty('--a', `${start + (360 / ring.length) * i}deg`); });
+  });
+}
+placeOrbit();
+if (orbit) new MutationObserver(placeOrbit).observe(orbit, { childList: true });
+
+// The hero numbers count up once, the first time Standard is shown (not with reduced motion).
+function countUp() {
+  if (root.dataset.world !== 'standard' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.hero .facts b').forEach((b) => {
+    const m = /^([\d,.]+)(.*)$/.exec(b.textContent.trim());
+    if (!m) return;
+    const end = parseFloat(m[1].replace(/,/g, '')), comma = m[1].includes(','), dec = (m[1].split('.')[1] || '').length, tail = m[2];
+    const fmt = (v) => (comma ? v.toLocaleString('en-US', { maximumFractionDigits: dec, minimumFractionDigits: dec }) : v.toFixed(dec)) + tail;
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - (1 - k) ** 3; b.textContent = fmt(end * e); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+setTimeout(countUp, 500);
