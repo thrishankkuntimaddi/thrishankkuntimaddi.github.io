@@ -6,10 +6,10 @@
    3D gravity scenes change with each section.
    ========================================================= */
 import { ALL, BASE, LOOP, KITS, NAMES, COPY, isLoopWorld, isDarkWorld, isDesigned } from './worlds.js?v=25';
-import { setWorldBg } from './worldbg.js?v=22';
-import { playTune, PROJECTS } from './tunes.js?v=22';
+import { setWorldBg } from './worldbg.js?v=23';
+import { playTune, PROJECTS } from './tunes.js?v=24';
 import { load as loadSite, effective, mergePrefs } from './lib/site-config.js?v=5';
-import { loadContent, applyContent } from './lib/content-live.js?v=2';
+import { loadContent, applyContent } from './lib/content-live.js?v=24';
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -750,7 +750,7 @@ function storyTick() {
 if (/[?&]loop\b/.test(location.search) && !calm()) setTimeout(() => enterLoop(), 1500); // preview: open the loop straight away
 function enterLoop() {
   looping = true; tourPause(true);
-  import('./infinity.js?v=22').then((m) => m.enter({
+  import('./infinity.js?v=23').then((m) => m.enter({
     say, calm, PREFS,
     pipSvg: () => $('#pip svg')?.outerHTML || '',
     audio: () => { unlockSound(); return soundOn ? actx : null; },
@@ -799,7 +799,7 @@ const game = (() => {
   const cv = $('#game'), g = cv.getContext('2d');
   const ROUNDS = [
     { q: 'Catch my stack', tab: 'skills', yes: ['Node.js', 'PostgreSQL', 'Redis', 'Socket.IO', 'Docker', 'React', 'TypeScript', 'PyTorch', 'Three.js'], no: ['Flash', 'jQuery UI', 'WordPress', 'Unity', 'PHP', 'Angular'] },
-    { q: 'Catch what I built', tab: 'projects', yes: ['Oruinwan', 'Expense Tracker', 'SentinelFlight', 'LearnViaNotes', 'YorMenu', 'Interstellar', 'Ms. Minutes', 'Meditation'], no: ['Photoshop', 'Minecraft', 'WhatsApp', 'Excel', 'Spotify', 'Tetris'] },
+    { q: 'Catch what I built', tab: 'projects', yes: ['Oruinwan', 'Expense Tracker', 'SentinelFlight', 'LearnViaNotes', 'YorMenu', 'Interstellar', 'WillAI', 'Hasta'], no: ['Photoshop', 'Minecraft', 'WhatsApp', 'Excel', 'Spotify', 'Tetris'] },
     { q: 'Catch what powers my products', tab: 'experience', yes: ['WebSockets', 'Redis', 'Node.js', 'E2E encryption', 'OAuth 2.0', 'MongoDB', 'PostgreSQL', 'JWT'], no: ['COBOL', 'Fortran', 'Fax machine', 'Blockchain', 'Floppy disk', 'SAP'] },
     { q: 'Catch what is true about me', tab: 'awards', yes: ['IISF first prize', 'B.Tech 2025', 'Bengaluru', 'GPA 8.41', 'Poelys studio', 'ImpactX 2nd', 'Builds Oruinwan'], no: ['PhD', 'Lives in London', 'MBA', '20 years exp', 'Hates CSS'] },
   ];
@@ -1073,16 +1073,15 @@ const snd = (() => {
 const FALL = [ // in falling order. Every project is its own universe; t = how long we stay in it (ms): some linger, some flash past
   { name: 'Oruinwan', line: 'One workspace for a team: chat, calls, tasks, notes and AI.', code: '83267', win: 0, t: 4000, world: 'paper', ed: 'morning', bits: ['chat', 'calls', 'tasks', 'notes', '@ai', 'React 19'] },
   { name: 'SentinelFlight', line: 'Launch real rockets past real orbital debris, in 3D.', code: '359', win: 2, t: 3200, world: 'blueprint', ed: 'noon', bits: ['SGP4', 'Three.js', 'Δv', 'orbit', 'debris', 'AI copilot'] },
-  { name: 'Meditation', line: 'Breathing that quiets every device.', code: '2256', glyph: '◌', t: 520, world: 'news', ed: 'dusk', bits: ['breathe', 'in', 'out'] },
+  { name: 'WillAI', line: 'What AI already does in your job, and what to do next.', code: '9675', glyph: '◌', t: 520, world: 'news', ed: 'dusk', bits: ['jobs', 'skills', 'plan'] },
   { name: 'Expense Tracker', line: 'A calm money app on web, Android and desktop.', code: '2274', win: 1, t: 2700, world: 'sketch', ed: 'dusk', bits: ['₹', 'budget', 'bills', 'chai 20', 'PWA', 'Tauri'] },
-  { name: 'ClearMyMind', line: 'Dump your thoughts, then clear them.', code: '25327', glyph: '✧', t: 430, world: 'pixel', ed: 'night', bits: ['clear', 'think'] },
-  { name: 'My Rovers', line: 'Home-built robot rovers.', code: '76837', glyph: '⛭', t: 560, world: 'blueprint', ed: 'morning', bits: ['ESP32', 'Mark 1', 'Wi-Fi'] },
-  { name: 'LearnViaNotes', line: '22 subjects and 150 coding problems. No sign-up.', code: '66837', win: 3, t: 2300, world: 'news', ed: 'night', bits: ['DSA', '150 problems', 'offline', 'streak', 'notes'] },
+  { name: 'Hasta', line: 'Control your computer with your own hand gestures.', code: '4263', glyph: '✧', t: 430, world: 'pixel', ed: 'night', bits: ['swipe', 'pinch'] },
+  { name: 'RC Crawlers', line: 'Home-built robot rovers.', code: '76837', glyph: '⛭', t: 560, world: 'blueprint', ed: 'morning', bits: ['ESP32', 'Mark 1', 'Wi-Fi'] },
+  { name: 'LearnViaNotes', line: 'Public notes for 22 subjects, with revision tools.', code: '66837', win: 3, t: 2300, world: 'news', ed: 'night', bits: ['DSA', '150 problems', 'offline', 'streak', 'notes'] },
   { name: 'Poelys', line: 'My product studio. Everything I build lives here.', code: '4663', glyph: '◎', t: 1900, world: 'paper', ed: 'dusk', bits: ['studio', 'poelys.com', 'still building'] },
   { name: 'Interstellar', line: 'A 15-minute real-time 3D space journey.', code: '327', glyph: '✦', t: 1400, world: 'pixel', ed: 'noon', bits: ['GLSL', 'TARS', 'Gargantua', 'dock'] },
   { name: 'YorMenu', line: 'A restaurant platform, from table to kitchen to bill.', code: '6368', glyph: '☕', t: 1050, world: 'sketch', ed: 'morning', bits: ['table 5', 'KOT', 'bill'] },
-  { name: 'Parla', line: 'Clear conversations, less friction.', code: '729', glyph: '❝', t: 760, world: 'blueprint', ed: 'night', bits: ['say it', 'clearly'] },
-  { name: 'Ms. Minutes', line: 'An AI desk companion with an animated face.', code: '8463', glyph: '◔', t: 560, world: 'pixel', ed: 'dusk', bits: ['tick', 'tock'] },
+  { name: 'Trackpad', line: 'An Android phone as a Bluetooth trackpad.', code: '79473', glyph: '▭', t: 760, world: 'blueprint', ed: 'night', bits: ['tap', 'swipe'] },
   { name: 'This website', line: 'The one you are falling through.', code: '4373', glyph: '▚', t: 400, world: 'sketch', ed: 'noon', bits: ['you', 'are', 'here'] },
 ];
 // The fall in order: each project in its own universe (tunes.js), and every other universe as a quick
@@ -1198,7 +1197,7 @@ async function quickJump(ev) {
   // 2. fall. Pip tumbles in the middle the whole way; the universes rush past and Pip is redrawn in each one's style
   const faller = $('#fallPip'), flash = $('#fallFlash'), windows = $$('.project .window');
   // Every universe shows on the way down: the projects in their own, the rest as quick flashes in between.
-  const [inf, chap] = await Promise.all([import('./infinity.js?v=22').catch(() => null), import('./chapter.js?v=26').catch(() => null)]);
+  const [inf, chap] = await Promise.all([import('./infinity.js?v=23').catch(() => null), import('./chapter.js?v=28').catch(() => null)]);
   if (inf && !document.querySelector('link[data-inf]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'infinity.css?v=22'; l.dataset.inf = '1'; document.head.append(l); }
   const plan = fallPlan();
   faller.innerHTML = pip.querySelector('svg').outerHTML.replace('</svg>', `<g class="pip-wear">${chap?.PIP_WEAR || ''}</g>${inf?.EMO_SVG || ''}</svg>`);
@@ -1292,7 +1291,7 @@ async function quickJump(ev) {
   snd.chime();
   await fallEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-out' }).finished;
   fallEl.hidden = true; fallEl.className = 'fall';
-  import('./dive.js?v=22').then((m) => m.startDive({ calm, say })).catch(() => {}); // the second scroll dives into each project
+  import('./dive.js?v=23').then((m) => m.startDive({ calm, say })).catch(() => {}); // the second scroll dives into each project
   falling = false; pendingNormal = true; jumped = true; tour.done = false; tour.held = false; tour.pos = 0; tour.resumeAt = performance.now() + 2500;
   say('Phew. Home again.', 3200);
 }
@@ -1303,7 +1302,7 @@ $('#jumpBtn').addEventListener('click', quickJump);
    Ask Pip, seasons, stickers and the 30-second version.
    Loaded separately, so the site above never depends on it.
    --------------------------------------------------------- */
-import('./chapter.js?v=26').then((m) => m.initChapter({
+import('./chapter.js?v=28').then((m) => m.initChapter({
   root, $, $$, calm, say, pip, visits, PREFS, SITE, tourPause, snd, setMenu, audio: () => (soundOn ? actx : null),
   refreshTag: () => { $('#editionText').textContent = tagText(); },
   openResume: () => $('[data-resume]')?.click(),

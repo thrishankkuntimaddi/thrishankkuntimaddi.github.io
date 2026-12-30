@@ -258,124 +258,6 @@
 [data-world="standard"] :is(.sec-head h2, .contact-card h2) { font-family: var(--display); font-weight: var(--dw); font-size: clamp(44px, 6.2vw, 104px); line-height: .95; letter-spacing: -.05em; }
 [data-world="standard"] .sec-head p { grid-area: text; justify-self: end; max-width: 36ch; padding-bottom: 10px; font-size: 16px; line-height: 1.55; color: var(--muted); }
 
-/* ---------- Selected work: one case study per row ---------- */
-[data-world="standard"] .project { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(32px, 6vw, 104px); align-items: center; }
-[data-world="standard"] .project + .project { margin-top: clamp(72px, 12vh, 140px); padding-top: clamp(72px, 12vh, 140px); border-top: 1px solid var(--line); }
-/* the plate: the coded preview, framed like a product shot */
-[data-world="standard"] .project .window, [data-world="standard"][data-dark] .project .window {
-  --mx: 50%; --my: 30%;
-  aspect-ratio: 5 / 4; border-radius: 20px; border: 1px solid var(--line); background: var(--plate);
-  box-shadow: 0 1px 0 color-mix(in srgb, #fff 60%, transparent) inset, 0 60px 100px -70px rgba(14, 14, 16, .45);
-  backdrop-filter: none; -webkit-backdrop-filter: none; transition: transform .9s var(--ease-s), box-shadow .9s var(--ease-s);
-}
-[data-world="standard"][data-dark] .project .window { box-shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 60px 100px -60px rgba(0, 0, 0, .8); }
-[data-world="standard"] .project .window::after { /* a soft light that follows the pointer */
-  content: ""; display: block; position: absolute; inset: 0; left: 0; right: 0; top: 0; height: auto; z-index: 2; border-radius: inherit; transform: none; opacity: 0; pointer-events: none;
-  background: radial-gradient(420px 320px at var(--mx) var(--my), rgba(255, 255, 255, .22), transparent 70%); transition: opacity .6s var(--ease-s);
-}
-[data-world="standard"] .project:hover .window::after { opacity: 1; }
-[data-world="standard"] .project:hover .window { transform: translateY(-4px); }
-[data-world="standard"] .window .win-bar, [data-world="standard"][data-dark] .window .win-bar { height: 46px; padding: 0 20px; background: transparent; border-bottom: 1px solid var(--line); color: var(--faint); font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; }
-[data-world="standard"] .win-bar i { width: 9px; height: 9px; background: var(--line-2); border: 0; }
-[data-world="standard"] .win-bar i:nth-child(n) { background: var(--line-2); }
-[data-world="standard"] .win-bar span { margin-left: 6px; }
-[data-world="standard"] .win-bar b { font-weight: 400; color: var(--ok); }
-[data-world="standard"] .win-bar b::before { animation: std-blink 2.8s ease-in-out infinite; }
-@keyframes std-blink { 50% { opacity: .35; } }
-[data-world="standard"] .window .mock { inset: 78px 44px 44px; border: 1px solid rgba(14, 14, 16, .1); border-radius: 12px; box-shadow: 0 30px 60px -36px rgba(14, 14, 16, .45), 0 2px 6px -2px rgba(14, 14, 16, .08); }
-[data-world="standard"] .window .mock-hud { inset: 46px 0 0; }
-[data-world="standard"] .project-card, [data-world="standard"] .project-card:hover { padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; transform: none; }
-[data-world="standard"].js .project-card.reveal.in:hover { transform: none; }
-[data-world="standard"] .p-num { color: var(--accent); }
-[data-world="standard"] .project-card h3 { margin-top: 16px; font-family: var(--display); font-weight: var(--dw); font-size: clamp(40px, 4.4vw, 68px); line-height: 1; letter-spacing: -.05em; }
-[data-world="standard"] .p-what { margin-top: 18px; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.5; letter-spacing: -.01em; color: var(--ink); max-width: 38ch; }
-[data-world="standard"] .p-points { counter-reset: pt; margin: 28px 0 24px; gap: 0; border-top: 1px solid var(--line); }
-[data-world="standard"] .p-points li { counter-increment: pt; padding: 14px 0 14px 44px; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; color: var(--muted); }
-[data-world="standard"] .p-points li::before { content: counter(pt, decimal-leading-zero); left: 0; top: 16px; width: auto; height: auto; display: block; background: none; border: 0; border-radius: 0; font: 400 11px/1.4 var(--mono); letter-spacing: .06em; color: var(--faint); }
-[data-world="standard"] .chips { gap: 6px; }
-[data-world="standard"] .chips li { padding: 5px 11px; background: none; border: 1px solid var(--line-2); border-radius: 999px; color: var(--muted); font-size: 10.5px; }
-[data-world="standard"] .p-stats { margin-top: 14px; color: var(--faint); }
-[data-world="standard"] .p-actions { margin-top: 28px; gap: 10px; }
-
-/* ---------- Poelys ---------- */
-[data-world="standard"] .poelys-grid { grid-template-columns: 1fr; }
-[data-world="standard"] .poelys-card, [data-world="standard"] .poelys-card:hover { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 24px clamp(32px, 6vw, 104px); align-items: start; padding: 0; background: none; border: 0; box-shadow: none; transform: none; }
-[data-world="standard"] .poelys-big { grid-row: span 2; font-family: var(--display); font-weight: var(--dw-hero); font-size: clamp(44px, 5.8vw, 96px); line-height: .96; letter-spacing: -.05em; }
-[data-world="standard"] .poelys-big em { font-style: normal; color: var(--accent); }
-[data-world="standard"] .poelys-card .p-what { margin-top: 0; color: var(--muted); }
-[data-world="standard"] .poelys-links { grid-column: 2; margin: 6px 0 0; border-top: 1px solid var(--line); }
-[data-world="standard"] .poelys-links a { padding: 18px 0; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 16px; color: var(--faint); transition: color .3s var(--ease-s), padding .5s var(--ease-s); }
-[data-world="standard"] .poelys-links b { font-weight: 500; color: var(--ink); }
-[data-world="standard"] .poelys-links i { color: var(--faint); transition: transform .5s var(--ease-s), color .3s; }
-[data-world="standard"] .poelys-links a:hover { padding-left: 12px; color: var(--muted); }
-[data-world="standard"] .poelys-links a:hover i { color: var(--accent); transform: translate(3px, -3px); }
-[data-world="standard"] .poelys-card > .btn { grid-column: 2; justify-self: start; margin-top: 18px; }
-
-/* ---------- Also built: a grid of cards ---------- */
-[data-world="standard"] .pile { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border: 0; }
-[data-world="standard"] .mini, [data-world="standard"] a.mini:hover, [data-world="standard"] .mini:hover, [data-world="standard"].js .mini.reveal.in, [data-world="standard"].js .mini.reveal.in:hover {
-  --tilt: 0deg; transform: none; gap: 12px; min-height: 250px; padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
-}
-[data-world="standard"] .mini { transition: border-color .4s var(--ease-s), transform .5s var(--ease-s) !important; }
-[data-world="standard"] .mini:hover, [data-world="standard"].js .mini.reveal.in:hover { border-color: var(--line-2); transform: translateY(-3px); }
-[data-world="standard"] .mini-top { display: flex; justify-content: space-between; }
-:root[data-world="standard"] .mini-tag { padding: 0; background: none; border: 0; border-radius: 0; color: var(--faint); }
-:root[data-world="standard"] .mini-tag.live { color: var(--ok); }
-:root[data-world="standard"] .mini-tag.live::before { content: "● "; font-size: 8px; vertical-align: 2px; }
-[data-world="standard"] .mini h3 { margin-top: auto; padding-top: 28px; font-family: var(--display); font-weight: var(--dw); font-size: clamp(28px, 2.4vw, 36px); letter-spacing: -.045em; line-height: 1.02; }
-[data-world="standard"] .mini h3::after { content: " ↗"; font-family: var(--sans); font-size: .55em; vertical-align: .5em; color: var(--faint); transition: color .4s; }
-[data-world="standard"] .mini:hover h3::after { color: var(--accent); }
-[data-world="standard"] .mini p { max-width: 36ch; font-size: 15px; line-height: 1.55; color: var(--muted); }
-[data-world="standard"] .mini-stack { color: var(--faint); }
-
-
-/* ---------- Poelys: the studio drawn as what the copy says, products in orbit around it ---------- */
-[data-world="standard"] #poelys .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 104px); align-items: center; }
-[data-world="standard"] #poelys .sec-head { grid-column: 1 / -1; }
-[data-world="standard"] #poelys .poelys-card, [data-world="standard"] #poelys .poelys-card:hover { display: flex; flex-direction: column; gap: 24px; }
-[data-world="standard"] #poelys .poelys-card > .btn { align-self: flex-start; margin-top: 8px; }
-[data-world="standard"] .worlds, [data-world="standard"].js .worlds.reveal { position: relative; display: block; width: min(100%, 560px); aspect-ratio: 1; justify-self: center; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; transform: none; }
-[data-world="standard"] .worlds::before { /* the core: the studio itself */
-  content: "Poelys"; position: absolute; left: 50%; top: 50%; z-index: 2; display: grid; place-items: center; width: 22%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
-  background: var(--ink); color: var(--paper); font: var(--dw) clamp(16px, 1.5vw, 21px)/1 var(--display); letter-spacing: -.03em;
-  box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 10%, transparent), 0 0 0 22px color-mix(in srgb, var(--accent) 5%, transparent);
-}
-[data-world="standard"] .worlds ul { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; animation: orb-spin 90s linear infinite; }
-[data-world="standard"] .worlds ul::before, [data-world="standard"] .worlds ul::after { /* the two rings */
-  content: ""; position: absolute; left: 50%; top: 50%; border: 1px dashed var(--line-2); border-radius: 50%; translate: -50% -50%; pointer-events: none;
-}
-[data-world="standard"] .worlds ul::before { width: 50%; height: 50%; }
-[data-world="standard"] .worlds ul::after { width: 82%; height: 82%; border-style: solid; border-color: var(--line); }
-[data-world="standard"] .worlds li { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a, 0deg)) translateX(var(--r, 29%)) rotate(calc(-1 * var(--a, 0deg))); }
-[data-world="standard"] .worlds li { --r: calc(min(100cqw, 560px) * .25); }
-[data-world="standard"] .worlds { container-type: inline-size; }
-[data-world="standard"] .worlds li[data-ring="2"] { --r: calc(min(100cqw, 560px) * .41); }
-[data-world="standard"] .worlds a { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; translate: -50% -50%; width: max-content; padding: 6px 12px 6px 6px; white-space: nowrap;
-  background: var(--card); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 24px -16px rgba(14, 14, 16, .35); color: var(--ink); animation: orb-spin 90s linear infinite reverse;
-  transition: border-color .3s, color .3s, box-shadow .3s; }
-[data-world="standard"] .worlds a:hover { transform: none; border-color: var(--accent); color: var(--accent); box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--accent) 60%, transparent); }
-[data-world="standard"] .worlds:hover :is(ul, a) { animation-play-state: paused; }
-[data-world="standard"] .worlds .globe { width: 18px; height: 18px; fill: none; stroke: var(--accent); stroke-width: 6; filter: none; }
-[data-world="standard"] .worlds .plaque { display: inline; min-width: 0; padding: 0; background: none; border: 0; box-shadow: none; transform: none; font: 500 13.5px/1 var(--sans); letter-spacing: -.01em; color: inherit; }
-[data-world="standard"] .worlds .plaque b { font-weight: 500; }
-@keyframes orb-spin { to { rotate: 360deg; } }
-
-/* ---------- Also built: a terminal listing of the work, one line per project ---------- */
-[data-world="standard"] .pile { counter-reset: built; display: block; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
-[data-world="standard"] .pile::before { content: "~/thrishank/also-built"; display: block; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--tint); font: 400 11.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--muted); }
-[data-world="standard"] .pile::after { content: counter(built) " projects · smaller builds and things still on my desk"; display: block; padding: 14px 24px; background: var(--tint); font: 400 11.5px/1.4 var(--mono); letter-spacing: .04em; color: var(--faint); }
-:root[data-world="standard"] .pile .mini, :root[data-world="standard"] .pile .mini:hover, :root[data-world="standard"].js .pile .mini.reveal.in, :root[data-world="standard"].js .pile .mini.reveal.in:hover {
-  counter-increment: built; display: grid; grid-template-columns: 112px minmax(150px, .9fr) minmax(0, 2fr) minmax(0, 1.1fr); grid-template-areas: "status name what stack"; align-items: center; gap: 24px;
-  min-height: 0; padding: 20px 24px; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; transform: none;
-}
-:root[data-world="standard"] .pile .mini:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
-[data-world="standard"] .pile .mini-top { grid-area: status; }
-[data-world="standard"] .pile .mini h3 { grid-area: name; margin: 0; padding: 0; font-size: clamp(20px, 1.7vw, 24px); letter-spacing: -.035em; }
-[data-world="standard"] .pile .mini h3::before { content: "› "; font-family: var(--mono); font-size: .7em; vertical-align: .12em; color: var(--faint); transition: color .3s; }
-[data-world="standard"] .pile .mini:hover h3::before { color: var(--accent); }
-[data-world="standard"] .pile .mini p { grid-area: what; max-width: none; margin: 0; font-size: 15px; }
-[data-world="standard"] .pile .mini-stack { grid-area: stack; text-align: right; }
-
 /* ---------- About → Path: a git log, newest first, "Now" is HEAD ---------- */
 [data-world="standard"] .about-grid > .list-card:last-child ul { position: relative; }
 [data-world="standard"] .about-grid > .list-card:last-child ul::before { content: ""; position: absolute; left: 5px; top: 22px; bottom: 22px; width: 1px; background: var(--line-2); }
@@ -534,15 +416,10 @@
   [data-world="standard"] .flow li::after { display: none; }
   [data-world="standard"] .flow b { margin-top: 0; padding-top: 4px; }
   [data-world="standard"] .sec-head p { justify-self: start; }
-  [data-world="standard"] .project { grid-template-columns: 1fr; }
-  [data-world="standard"] .project.flip .window { order: 0; }
   [data-world="standard"] :is(.poelys-card, .about-card) { grid-template-columns: 1fr; }
   [data-world="standard"] :is(.poelys-links, .poelys-card > .btn) { grid-column: auto; }
   [data-world="standard"] .pile, [data-world="standard"] .kind-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   [data-world="standard"] .spec { grid-column: 1 / -1; }
-  [data-world="standard"] #poelys .wrap { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
-  :root[data-world="standard"] .pile .mini, :root[data-world="standard"].js .pile .mini.reveal.in { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name status" "what what" "stack stack"; gap: 8px 16px; }
-  [data-world="standard"] .pile .mini-stack { text-align: left; }
   [data-world="standard"] .list-card { grid-column: span 6; }
 }
 @media (max-width: 640px) {
@@ -555,21 +432,16 @@
   [data-world="standard"] .facts li, [data-world="standard"] .facts li + li { padding: 16px 10px 0 0; }
   [data-world="standard"] .facts b { font-size: 34px; }
   [data-world="standard"] .facts span { font-size: 10px; letter-spacing: .04em; }
-  [data-world="standard"] .project .window { aspect-ratio: 1 / 1; }
-  [data-world="standard"] .window .mock { inset: 64px 18px 18px; }
   [data-world="standard"] .pile, [data-world="standard"] .kind-notes { grid-template-columns: 1fr; }
-  [data-world="standard"] .mini { min-height: 0; }
   [data-world="standard"] .list-card { grid-column: 1 / -1; }
-  [data-world="standard"] .worlds a { gap: 6px; padding: 5px 10px 5px 5px; }
-  [data-world="standard"] .worlds .globe { width: 14px; height: 14px; }
-  [data-world="standard"] .worlds .plaque { font-size: 11.5px; }
-  [data-world="standard"] .worlds li[data-ring="2"] { --r: calc(min(100cqw, 560px) * .36); }
-  [data-world="standard"] .worlds ul::after { width: 72%; height: 72%; }
   [data-world="standard"] :is(.spec dl div) { grid-template-columns: 1fr; gap: 4px; }
   [data-world="standard"] .contact-actions .btn { flex: 1 1 auto; }
   [data-world="standard"] .footer-inner { flex-wrap: wrap; gap: 14px 24px; }
   [data-world="standard"] .pip, [data-world="standard"] .at-final .pip { right: 16px !important; bottom: 16px !important; height: 48px; padding-right: 16px; }
 }
+
+@media (max-width: 980px) { [data-world="standard"] .kind-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { [data-world="standard"] .kind-notes { grid-template-columns: 1fr; } }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {

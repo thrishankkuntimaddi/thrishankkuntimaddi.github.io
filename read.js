@@ -5,8 +5,8 @@
    web fonts. Uses the same live data as the main site:
    site/resume (or a tailored link's resume), site/content.
    ========================================================= */
-import { loadContent } from './lib/content-live.js?v=2';
-import { PROJECTS_SEED } from './lib/projects-seed.js?v=22';
+import { loadContent } from './lib/content-live.js?v=24';
+import { PROJECTS_SEED } from './lib/projects-seed.js?v=24';
 import { readPublic } from './lib/firebase.js?v=2';
 import { loadLink, linkResume, linkPdfB64, helloNote } from './lib/tailored.js?v=1';
 import { drawKind } from './lib/kind-wall.js?v=1';

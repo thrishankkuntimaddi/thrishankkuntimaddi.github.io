@@ -99,7 +99,8 @@
   <link rel="stylesheet" href="style.css?v=24">
   <link rel="stylesheet" href="design.css?v=2">
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="standard.css?v=10">
+  <link rel="stylesheet" href="standard.css?v=11">
+  <link rel="stylesheet" href="work.css?v=4">
 
   <script type="importmap">
     { "imports": {
@@ -160,7 +161,7 @@
           </h1>
           <p class="hero-sub" data-k="hero.p0">
             I build real-time, secure backends (messaging, encryption, event pipelines
-            that never drop a message) and ship the product on top. Six are live at
+            that never drop a message) and ship the product on top. Twelve are live at
             <a class="ink-link" href="https://poelys.com" target="_blank" rel="noopener">poelys.com</a>.
           </p>
           <div class="hero-actions">
@@ -169,9 +170,9 @@
             <a href="resume/Thrishank-Kuntimaddi-Resume.pdf" class="btn btn-paper" data-resume data-resume-slot hidden>View resume</a>
           </div>
           <ul class="facts">
-            <li data-k="hero.li0"><b>6</b><span>live products</span></li>
+            <li data-k="hero.li0"><b>12</b><span>live products</span></li>
             <li data-k="hero.li1"><b>90%</b><span>fewer database ops after one redesign</span></li>
-            <li data-k="hero.li2"><b>1,091</b><span>commits on my biggest project</span></li>
+            <li data-k="hero.li2"><b>1,195</b><span>commits on my biggest project</span></li>
           </ul>
         </div>
 
@@ -205,16 +206,16 @@
     <div class="std-flow" id="flow" role="region" aria-labelledby="flowTitle">
       <div class="wrap">
         <header class="flow-head">
-          <p class="flow-kicker">How I build</p>
+          <p class="flow-kicker" data-k="hero.p1">How I build</p>
           <h2 id="flowTitle">One message, <em>end to end.</em></h2>
-          <p class="flow-sub">The path a chat message takes through Oruinwan, the workspace I built. Every box below is a part I designed, wrote and run.</p>
+          <p class="flow-sub" data-k="hero.p2">The path a chat message takes through Oruinwan, the workspace I built. Every box below is a part I designed, wrote and run.</p>
         </header>
         <ol class="flow">
-          <li><span class="fl-n">01</span><b>Client</b><span class="fl-what">Where people type it</span><span class="fl-tech">React · Android · Desktop</span></li>
-          <li><span class="fl-n">02</span><b>Auth</b><span class="fl-what">Checks who is sending, every time</span><span class="fl-tech">JWT · OAuth 2.0 · 2FA</span></li>
-          <li><span class="fl-n">03</span><b>Realtime</b><span class="fl-what">Delivered live, on any server</span><span class="fl-tech">Socket.IO · Redis adapter</span></li>
-          <li><span class="fl-n">04</span><b>Events</b><span class="fl-what">Nothing lost if a server crashes</span><span class="fl-tech">Postgres outbox → Redis Streams</span></li>
-          <li><span class="fl-n">05</span><b>Storage</b><span class="fl-what">The single source of truth</span><span class="fl-tech">PostgreSQL · MongoDB · Redis</span></li>
+          <li data-k="hero.li3"><span class="fl-n">01</span><b>Client</b><span class="fl-what">Where people type it</span><span class="fl-tech">React · Android · Desktop</span></li>
+          <li data-k="hero.li4"><span class="fl-n">02</span><b>Auth</b><span class="fl-what">Checks who is sending, every time</span><span class="fl-tech">JWT · OAuth 2.0 · 2FA</span></li>
+          <li data-k="hero.li5"><span class="fl-n">03</span><b>Realtime</b><span class="fl-what">Delivered live, on any server</span><span class="fl-tech">Socket.IO · Redis adapter</span></li>
+          <li data-k="hero.li6"><span class="fl-n">04</span><b>Events</b><span class="fl-what">Nothing lost if a server crashes</span><span class="fl-tech">Postgres outbox → Redis Streams</span></li>
+          <li data-k="hero.li7"><span class="fl-n">05</span><b>Storage</b><span class="fl-what">The single source of truth</span><span class="fl-tech">PostgreSQL · MongoDB · Redis</span></li>
         </ol>
         <p class="flow-lock"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
           <span><b>Encrypted the whole way.</b> Each message is locked on the sender’s device (AES-256-GCM per conversation, keys wrapped per member with X25519), so the servers in between can’t read it.</span></p>
@@ -228,7 +229,7 @@
         <header class="sec-head reveal">
           <span class="sec-num">01</span>
           <h2 data-copy="work">Projects</h2>
-          <p data-k="work.p0">Four products I designed and built end to end. All are live right now.</p>
+          <p data-k="work.p0">The four I’d show you first. Designed and built end to end, and all live right now.</p>
         </header>
 
         <article class="project" data-scene="lagrange">
@@ -244,8 +245,29 @@
                 <div class="composer">Message #general</div>
               </div>
             </div>
+            <!-- the real interface (work.css) -->
+            <div class="app app-oruinwan">
+              <div class="or-top"><span class="or-search"><svg viewBox="0 0 24 24" focusable="false"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg>Search…<kbd>⌘</kbd><kbd>K</kbd></span><span class="or-round"><svg viewBox="0 0 24 24" focusable="false"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg></span><span class="or-round"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v14H4zM12 5v14"/></svg></span></div>
+              <div class="or-rail"><i class="ws">P</i><span class="on"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></span><span><svg viewBox="0 0 24 24" focusable="false"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></svg></span><span><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg></span><span><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11v9H4V4h11M8 11l4 4 9-10"/></svg></span><span><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></svg></span><span><svg viewBox="0 0 24 24" focusable="false"><path d="M3 7h12v10H3zM15 11l6-3v8l-6-3"/></svg></span><span><svg viewBox="0 0 24 24" focusable="false"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span></div>
+              <div class="or-side">
+                <p class="or-ws"><b>Product team</b><small>Home · Owner</small><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5H4v15h15v-8M18 3l3 3-9 9H9v-3z"/></svg></p>
+                <p class="or-h">Channels<svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg></p><p class="on"><i>#</i>product-launch</p><p><i>#</i>general</p><p><i>#</i>design</p>
+                <p class="or-h">Direct messages<svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg></p><p><i class="av" style="--c:#C8553D">A</i>Asha Rao</p><p><i class="av" style="--c:#2F6F8F">R</i>Ravi Menon</p>
+                <p class="or-h">Agents<svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg></p><p><img class="om" src="assets/work/oruinwan-mark.webp" width="96" height="96" alt="" loading="lazy" decoding="async">Oruinwan AI</p>
+              </div>
+              <div class="or-main">
+                <p class="or-head"><i>#</i><b>product-launch</b><span><svg viewBox="0 0 24 24" focusable="false"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M9 3h6l-1 7 4 4H6l4-4zM12 14v7"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v.1M12 12v.1M12 19v.1"/></svg></span></p>
+                <p class="or-tabs"><span class="on"><svg viewBox="0 0 24 24" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</span><span><svg viewBox="0 0 24 24" focusable="false"><path d="M9 6h12M9 12h12M9 18h12M4 6v.1M4 12v.1M4 18v.1"/></svg>Threads</span><span><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11v9H4V4h11M8 11l4 4 9-10"/></svg>Tasks</span><span><svg viewBox="0 0 24 24" focusable="false"><path d="M6 3h8l5 5v13H6zM14 3v5h5M9 13h6M9 17h6"/></svg>Canvas</span></p>
+                <div class="or-log">
+                  <div class="or-msg"><i class="av" style="--c:#C8553D">A</i><div><b>Asha Rao</b><time>9:12 AM</time><p>Can we ship on Friday? The Android build passed last night.</p></div></div>
+                  <div class="or-msg"><i class="av" style="--c:#2F6F8F">R</i><div><b>Ravi Menon</b><time>9:14 AM</time><p>Yes. <u>@Oruinwan AI</u> what is still open in this channel?</p></div></div>
+                  <div class="or-msg"><img class="om" src="assets/work/oruinwan-mark.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><div><b>Oruinwan AI</b><time>9:14 AM</time><p>Three things: the store listing, the release notes, and Asha’s sign-off on the welcome screen.</p></div></div>
+                  <p class="or-task"><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11v9H4V4h11M8 11l4 4 9-10"/></svg><span><b>Write the release notes</b>Ravi Menon, due Thursday. Made from this message.</span></p>
+                </div>
+                <div class="or-box"><span>Message #product-launch</span><p><img class="om" src="assets/work/oruinwan-mark.webp" width="96" height="96" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 4h6a4 4 0 0 1 0 8H7zM7 12h7a4 4 0 0 1 0 8H7z"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M10 14l4-4M9 9l3-3a4 4 0 0 1 6 6l-3 3M15 15l-3 3a4 4 0 0 1-6-6l3-3"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M9 6h12M9 12h12M9 18h12M4 6v.1M4 12v.1M4 18v.1"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg><em><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM8 14q4 4 8 0M9 9v.5M15 9v.5"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M20 11l-8 8a5 5 0 0 1-7-7l8-8a3.500 3.500 0 0 1 5 5l-8 8a2 2 0 0 1-3-3l7-7"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"/></svg><svg viewBox="0 0 24 24" focusable="false"><path d="M4 4l17 8-17 8 3-8zM7 12h14"/></svg></em></p></div>
+              </div>
+            </div>
             <p class="win-tag">Three people.<br>One conversation.</p>
-            <p class="note note-b">coded by hand, not a screenshot</p>
           </div>
           <div class="card project-card pc-chat reveal">
             <p class="morse" data-morse="ORUINWAN" aria-hidden="true"></p>
@@ -255,7 +277,7 @@
             <ul class="p-points">
               <li>One interface that adapts from phone to tablet split view to desktop.</li>
               <li>Context stays linked: a message becomes a task that points back to it.</li>
-              <li>My biggest build so far, at 1,091 commits with end-to-end tests.</li>
+              <li>My biggest build so far, at 1,195 commits with end-to-end tests.</li>
             </ul>
             <ul class="chips"><li>React 19</li><li>Tailwind</li><li>Socket.IO</li><li>Yjs</li><li>Capacitor</li></ul>
             <div class="p-actions">
@@ -277,10 +299,12 @@
               <div class="mm-entry"><span class="type">chai 20 vada 15</span></div>
               <p class="mm-chips"><span>Food · ₹20</span><span>Food · ₹15</span></p>
             </div>
+            <!-- the real interface (work.css) -->
+            <div class="app app-expense"><img src="assets/work/expense-home.webp" width="640" height="1138" alt="" loading="lazy" decoding="async"><img src="assets/work/expense-stats.webp" width="640" height="1138" alt="" loading="lazy" decoding="async"></div>
             <p class="win-tag">Money in, money out.<br>Kept in balance.</p>
           </div>
           <div class="card project-card pc-ledger reveal">
-            <span class="sticker" aria-hidden="true">v4.3</span>
+            <span class="sticker" aria-hidden="true">v4.8</span>
             <p class="morse" data-morse="EXPENSE" aria-hidden="true"></p>
             <p class="p-num">Project 02</p>
             <h3>Expense Tracker</h3>
@@ -307,6 +331,8 @@
               <div class="hud-chart"><i style="--h:35%"></i><i style="--h:60%" class="bad"></i><i style="--h:82%" class="bad"></i><i style="--h:44%"></i><i style="--h:26%"></i><i style="--h:18%"></i><i style="--h:52%"></i><i style="--h:90%" class="bad"></i><i style="--h:66%" class="bad"></i><i style="--h:30%"></i><i style="--h:22%"></i><i style="--h:40%"></i><em></em></div>
               <p class="hud-cap">Launch window · pick a safe minute</p>
             </div>
+            <!-- the real interface (work.css) -->
+            <div class="app app-sentinel"><img src="assets/work/sentinelflight.webp" width="1300" height="1123" alt="" loading="lazy" decoding="async"></div>
             <p class="win-tag">Navigate around<br>the hazards.</p>
           </div>
           <div class="card project-card pc-blueprint reveal">
@@ -337,6 +363,8 @@
               <pre class="mn-code"><span>lo, hi = 0, n - 1</span><span>while lo &lt;= hi:</span><span>  mid = (lo + hi) // 2</span><span>  if a[mid] == x: return mid</span></pre>
               <ul class="mn-check"><li>Read the note</li><li>Solve the problem</li><li>Review tomorrow</li></ul>
             </div>
+            <!-- the real interface (work.css) -->
+            <div class="app app-learn"><img src="assets/work/learnvianotes.webp" width="1920" height="1440" alt="" loading="lazy" decoding="async"></div>
             <p class="win-tag">One concept<br>at a time.</p>
           </div>
           <div class="card project-card pc-notebook reveal">
@@ -344,13 +372,13 @@
             <p class="morse" data-morse="LEARN" aria-hidden="true"></p>
             <p class="p-num">Project 04</p>
             <h3>LearnViaNotes</h3>
-            <p class="p-what">Interview prep notes: 22 subjects and 150 coding problems in four languages.</p>
+            <p class="p-what">A study platform: public notes for 22 subjects, with groups, classrooms and revision tools.</p>
             <ul class="p-points">
-              <li>No sign-up wall. Open it and start learning.</li>
-              <li>Rebuilt phone-first with tinted categories and sticky filters.</li>
-              <li>Read-aloud, a focus timer and spaced repetition, and it works offline.</li>
+              <li>Any public note opens without an account, and can be read aloud.</li>
+              <li>Flashcards, quizzes, exam plans and a focus timer sit around your notes.</li>
+              <li>Ask AI answers from notes you can read, and names the ones it used.</li>
             </ul>
-            <ul class="chips"><li>React</li><li>TypeScript</li><li>PWA</li><li>Firebase</li></ul>
+            <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Prisma</li><li>Redis</li></ul>
             <div class="p-actions">
               <a class="btn btn-gloss" href="https://www.learnvianotes.in/" target="_blank" rel="noopener">Open live ↗</a>
             </div>
@@ -370,8 +398,8 @@
         </header>
         <div class="poelys-grid">
           <div class="card poelys-card reveal">
-            <p class="poelys-big" data-k="poelys.p1">One studio.<br><em>Six products</em> in orbit.</p>
-            <p class="p-what" data-k="poelys.p2">I design, build and ship every product under one name, from team chat and finance to restaurants and space.</p>
+            <p class="poelys-big" data-k="poelys.p1">One studio.<br><em>Twelve live</em> products.</p>
+            <p class="p-what" data-k="poelys.p2">I design, build and ship every product under one name, from team chat and finance to restaurants, launchers and space.</p>
             <ul class="poelys-links">
               <li><a href="https://oruinwan.poelys.com" target="_blank" rel="noopener"><b>oruinwan</b>.poelys.com<i>↗</i></a></li>
               <li><a href="https://sentinelflight.poelys.com" target="_blank" rel="noopener"><b>sentinelflight</b>.poelys.com<i>↗</i></a></li>
@@ -395,14 +423,33 @@
             <li><a href="https://sentinelflight.poelys.com/" target="_blank" rel="noopener" aria-label="SentinelFlight, code 359, decodes to FLY"><svg class="globe" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="rotate(-6 50 50)"><circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="40" ry="13"/><ellipse cx="50" cy="31" rx="35" ry="9"/><ellipse cx="50" cy="69" rx="35" ry="9"/><ellipse cx="50" cy="50" rx="40" ry="40"><animate attributeName="rx" values="40;0;40" dur="9s" begin="-2.6s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="0" ry="40"><animate attributeName="rx" values="0;40;0" dur="9s" begin="-2.6s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="28" ry="40"><animate attributeName="rx" values="28;28;0;28;28" keyTimes="0;.2;.5;.8;1" dur="9s" begin="-2.6s" repeatCount="indefinite"/></ellipse></g></svg><span class="plaque"><i data-code="359" data-word="FLY">:359</i><b>SentinelFlight</b></span></a></li>
             <li><a href="https://www.learnvianotes.in/" target="_blank" rel="noopener" aria-label="LearnViaNotes, code 66837, decodes to NOTES"><svg class="globe" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="rotate(20 50 50)"><circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="40" ry="13"/><ellipse cx="50" cy="31" rx="35" ry="9"/><ellipse cx="50" cy="69" rx="35" ry="9"/><ellipse cx="50" cy="50" rx="40" ry="40"><animate attributeName="rx" values="40;0;40" dur="9s" begin="-3.9s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="0" ry="40"><animate attributeName="rx" values="0;40;0" dur="9s" begin="-3.9s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="28" ry="40"><animate attributeName="rx" values="28;28;0;28;28" keyTimes="0;.2;.5;.8;1" dur="9s" begin="-3.9s" repeatCount="indefinite"/></ellipse></g></svg><span class="plaque"><i data-code="66837" data-word="NOTES">:66837</i><b>LearnViaNotes</b></span></a></li>
             <li><a href="https://yormenu.poelys.com/" target="_blank" rel="noopener" aria-label="YorMenu, code 6368, decodes to MENU"><svg class="globe" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="rotate(-14 50 50)"><circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="40" ry="13"/><ellipse cx="50" cy="31" rx="35" ry="9"/><ellipse cx="50" cy="69" rx="35" ry="9"/><ellipse cx="50" cy="50" rx="40" ry="40"><animate attributeName="rx" values="40;0;40" dur="9s" begin="-5.2s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="0" ry="40"><animate attributeName="rx" values="0;40;0" dur="9s" begin="-5.2s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="28" ry="40"><animate attributeName="rx" values="28;28;0;28;28" keyTimes="0;.2;.5;.8;1" dur="9s" begin="-5.2s" repeatCount="indefinite"/></ellipse></g></svg><span class="plaque"><i data-code="6368" data-word="MENU">:6368</i><b>YorMenu</b></span></a></li>
-            <li><a href="https://app.parla.poelys.com/welcome" target="_blank" rel="noopener" aria-label="Parla, code 729, decodes to SAY"><svg class="globe" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="rotate(8 50 50)"><circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="40" ry="13"/><ellipse cx="50" cy="31" rx="35" ry="9"/><ellipse cx="50" cy="69" rx="35" ry="9"/><ellipse cx="50" cy="50" rx="40" ry="40"><animate attributeName="rx" values="40;0;40" dur="9s" begin="-6.5s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="0" ry="40"><animate attributeName="rx" values="0;40;0" dur="9s" begin="-6.5s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="28" ry="40"><animate attributeName="rx" values="28;28;0;28;28" keyTimes="0;.2;.5;.8;1" dur="9s" begin="-6.5s" repeatCount="indefinite"/></ellipse></g></svg><span class="plaque"><i data-code="729" data-word="SAY">:729</i><b>Parla</b></span></a></li>
+            <li><a href="https://willai-564c9.web.app/" target="_blank" rel="noopener" aria-label="WillAI, code 9675, decodes to WORK"><svg class="globe" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="rotate(8 50 50)"><circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="40" ry="13"/><ellipse cx="50" cy="31" rx="35" ry="9"/><ellipse cx="50" cy="69" rx="35" ry="9"/><ellipse cx="50" cy="50" rx="40" ry="40"><animate attributeName="rx" values="40;0;40" dur="9s" begin="-6.5s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="0" ry="40"><animate attributeName="rx" values="0;40;0" dur="9s" begin="-6.5s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="28" ry="40"><animate attributeName="rx" values="28;28;0;28;28" keyTimes="0;.2;.5;.8;1" dur="9s" begin="-6.5s" repeatCount="indefinite"/></ellipse></g></svg><span class="plaque"><i data-code="9675" data-word="WORK">:9675</i><b>WillAI</b></span></a></li>
             <li><a href="https://thrishankkuntimaddi.github.io/interstellar/" target="_blank" rel="noopener" aria-label="Interstellar, code 327, decodes to FAR"><svg class="globe" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g transform="rotate(-10 50 50)"><circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="40" ry="13"/><ellipse cx="50" cy="31" rx="35" ry="9"/><ellipse cx="50" cy="69" rx="35" ry="9"/><ellipse cx="50" cy="50" rx="40" ry="40"><animate attributeName="rx" values="40;0;40" dur="9s" begin="-7.8s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="0" ry="40"><animate attributeName="rx" values="0;40;0" dur="9s" begin="-7.8s" repeatCount="indefinite"/></ellipse><ellipse cx="50" cy="50" rx="28" ry="40"><animate attributeName="rx" values="28;28;0;28;28" keyTimes="0;.2;.5;.8;1" dur="9s" begin="-7.8s" repeatCount="indefinite"/></ellipse></g></svg><span class="plaque"><i data-code="327" data-word="FAR">:327</i><b>Interstellar</b></span></a></li>
           </ul>
+        </div>
+        <!-- Standard only (work.css): every project, where it runs, and its code. -->
+        <div class="std-index">
+          <table>
+            <caption>The main projects, where they run, and their code</caption>
+            <thead><tr><th scope="col"><span class="sr">Project</span></th><th scope="col">Web</th><th scope="col">Android</th><th scope="col">Mac</th><th scope="col">Win</th><th scope="col">Linux</th><th scope="col"><span class="sr">Source</span></th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a href="https://oruinwan.poelys.com" target="_blank" rel="noopener">Oruinwan</a></th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="src"><a href="https://github.com/thrishankkuntimaddi/Oruinwan" target="_blank" rel="noopener" aria-label="Oruinwan source code">Code</a></td></tr>
+              <tr><th scope="row"><a href="https://expensetracker-in.web.app/" target="_blank" rel="noopener">Expense Tracker</a></th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="src"><a href="https://github.com/thrishankkuntimaddi/ExpenseTracker" target="_blank" rel="noopener" aria-label="Expense Tracker source code">Code</a></td></tr>
+              <tr><th scope="row"><a href="https://yormenu.poelys.com/" target="_blank" rel="noopener">YorMenu</a></th><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="src"><a href="https://github.com/thrishankkuntimaddi/YorMenu" target="_blank" rel="noopener" aria-label="YorMenu source code">Code</a></td></tr>
+              <tr><th scope="row"><a href="https://github.com/thrishankkuntimaddi/hasta" target="_blank" rel="noopener">Hasta</a></th><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="yes"><span class="sr">Yes</span></td><td class="src"><a href="https://github.com/thrishankkuntimaddi/hasta" target="_blank" rel="noopener" aria-label="Hasta source code">Code</a></td></tr>
+              <tr><th scope="row"><a href="https://thrishankkuntimaddi.github.io/trackpad/" target="_blank" rel="noopener">Trackpad</a></th><td><span class="sr">No</span></td><td class="yes"><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td class="src"><a href="https://github.com/thrishankkuntimaddi/trackpad" target="_blank" rel="noopener" aria-label="Trackpad source code">Code</a></td></tr>
+              <tr><th scope="row"><a href="https://github.com/thrishankkuntimaddi/my-rovers" target="_blank" rel="noopener">RC Crawlers</a></th><td><span class="sr">No</span></td><td class="yes"><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td class="src"><a href="https://github.com/thrishankkuntimaddi/my-rovers" target="_blank" rel="noopener" aria-label="RC Crawlers source code">Code</a></td></tr>
+              <tr><th scope="row"><a href="https://sentinelflight.poelys.com/" target="_blank" rel="noopener">SentinelFlight</a></th><td class="yes"><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td class="src"><a href="https://github.com/thrishankkuntimaddi/Enhanced-Space-Debris-Avoidance-and-Trajectory-Optimization-System" target="_blank" rel="noopener" aria-label="SentinelFlight source code">Code</a></td></tr>
+              <tr><th scope="row"><a href="https://thrishankkuntimaddi.github.io/interstellar/" target="_blank" rel="noopener">Interstellar</a></th><td class="yes"><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td class="src"><a href="https://github.com/thrishankkuntimaddi/interstellar" target="_blank" rel="noopener" aria-label="Interstellar source code">Code</a></td></tr>
+              <tr><th scope="row"><a href="https://www.learnvianotes.in/" target="_blank" rel="noopener">LearnViaNotes</a></th><td class="yes"><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td class="src"><span>Private</span></td></tr>
+              <tr><th scope="row"><a href="https://willai-564c9.web.app/" target="_blank" rel="noopener">WillAI</a></th><td class="yes"><span class="sr">Yes</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td><span class="sr">No</span></td><td class="src"><a href="https://github.com/thrishankkuntimaddi/willai" target="_blank" rel="noopener" aria-label="WillAI source code">Code</a></td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <div class="ticker ticker-b" aria-hidden="true"><div class="ticker-track"><span>Oruinwan ★ Expense Tracker ★ SentinelFlight ★ LearnViaNotes ★ YorMenu ★ Ms. Minutes ★ Meditation ★ ClearMyMind ★ My Rovers ★ </span><span>Oruinwan ★ Expense Tracker ★ SentinelFlight ★ LearnViaNotes ★ YorMenu ★ Ms. Minutes ★ Meditation ★ ClearMyMind ★ My Rovers ★ </span></div></div>
+    <div class="ticker ticker-b" aria-hidden="true"><div class="ticker-track"><span>Oruinwan ★ Expense Tracker ★ SentinelFlight ★ LearnViaNotes ★ YorMenu ★ WillAI ★ Interstellar ★ RC Crawlers ★ Hasta ★ Trackpad ★ </span><span>Oruinwan ★ Expense Tracker ★ SentinelFlight ★ LearnViaNotes ★ YorMenu ★ WillAI ★ Interstellar ★ RC Crawlers ★ Hasta ★ Trackpad ★ </span></div></div>
 
     <!-- ============ 03 MORE WORK ============ -->
     <section id="more" class="section" data-scene="chaos" data-frame="corner">
@@ -411,44 +458,50 @@
         <header class="sec-head reveal">
           <span class="sec-num">03</span>
           <h2 data-copy="more">More work</h2>
-          <p data-k="more.p0">Smaller builds and things still on my desk.</p>
+          <p data-k="more.p0">Six more I’m proud of, from restaurant software to a home-built rover.</p>
         </header>
         <div class="pile">
           <a class="card mini reveal" href="https://yormenu.poelys.com/" target="_blank" rel="noopener">
+            <span class="mini-scene shot" data-for="YorMenu" aria-hidden="true"><img src="assets/work/yormenu.webp" width="1600" height="887" alt="" loading="lazy" decoding="async"></span>
             <span class="mini-top"><span class="mini-tag live">Live</span><i class="mini-code" data-code="6368" data-word="MENU">:6368</i></span>
             <h3>YorMenu</h3>
-            <p>A restaurant platform with a separate screen for waiters, kitchen, billing and guests.</p>
+            <p>Runs a restaurant’s whole dinner: tables, waiter app, kitchen tickets, billing and a QR menu for guests.</p>
             <span class="mini-stack">React · TypeScript · Firebase</span>
           </a>
-          <a class="card mini reveal" href="https://github.com/thrishankkuntimaddi/MsMinutes" target="_blank" rel="noopener">
-            <span class="mini-top"><span class="mini-tag">In progress</span><i class="mini-code" data-code="8463" data-word="TIME">:8463</i></span>
-            <h3>Ms. Minutes</h3>
-            <p>An AI desk companion with an animated face, spring physics and lip-sync.</p>
-            <span class="mini-stack">TypeScript · Claude API · ESP32</span>
+          <a class="card mini reveal" href="https://github.com/thrishankkuntimaddi/hasta" target="_blank" rel="noopener">
+            <span class="mini-scene sc-hasta" data-for="Hasta" aria-hidden="true"><svg viewBox="0 0 180 205" focusable="false"><path d="M100 190L72 172M72 172L52 146M52 146L40 122M40 122L30 104M100 190L78 112M78 112L72 76M72 76L69 52M69 52L66 30M78 112L100 108M100 108L104 70M104 70L107 44M107 44L110 20M100 108L120 114M120 114L130 96M130 96L124 112M124 112L118 124M120 114L136 124M136 124L146 112M146 112L140 126M140 126L134 136M100 190L136 124"/><circle cx="100" cy="190" r="4.5"/><circle cx="72" cy="172" r="4.5"/><circle cx="52" cy="146" r="4.5"/><circle cx="40" cy="122" r="4.5"/><circle cx="30" cy="104" r="4.5"/><circle cx="78" cy="112" r="4.5"/><circle cx="72" cy="76" r="4.5"/><circle cx="69" cy="52" r="4.5"/><circle cx="66" cy="30" r="4.5"/><circle cx="100" cy="108" r="4.5"/><circle cx="104" cy="70" r="4.5"/><circle cx="107" cy="44" r="4.5"/><circle cx="110" cy="20" r="4.5"/><circle cx="120" cy="114" r="4.5"/><circle cx="130" cy="96" r="4.5"/><circle cx="124" cy="112" r="4.5"/><circle cx="118" cy="124" r="4.5"/><circle cx="136" cy="124" r="4.5"/><circle cx="146" cy="112" r="4.5"/><circle cx="140" cy="126" r="4.5"/><circle cx="134" cy="136" r="4.5"/></svg><span class="hs-l"><b>Peace, swipe right</b>Next slide</span></span>
+            <span class="mini-top"><span class="mini-tag">Open source</span><i class="mini-code" data-code="4263" data-word="HAND">:4263</i></span>
+            <h3>Hasta</h3>
+            <p>Teach your computer your own hand gestures, and talk to it. Camera frames never leave the machine.</p>
+            <span class="mini-stack">Python · MediaPipe · Whisper</span>
           </a>
-          <a class="card mini reveal" href="https://thrishankkuntimaddi.github.io/Meditation/" target="_blank" rel="noopener">
-            <span class="mini-top"><span class="mini-tag live">Live</span><i class="mini-code" data-code="2256" data-word="CALM">:2256</i></span>
-            <h3>Meditation</h3>
-            <p>A quiet breathing app that silences your other devices while you practise.</p>
-            <span class="mini-stack">React · Tailwind · Capacitor · Tauri</span>
-          </a>
-          <a class="card mini reveal" href="https://thrishankkuntimaddi.github.io/clearmyMind" target="_blank" rel="noopener">
-            <span class="mini-top"><span class="mini-tag live">Live</span><i class="mini-code" data-code="25327" data-word="CLEAR">:25327</i></span>
-            <h3>ClearMyMind</h3>
-            <p>One smart bar to dump your thoughts, sort them, then clear them all away.</p>
-            <span class="mini-stack">React 19 · Vite · Firebase</span>
-          </a>
-          <a class="card mini reveal" href="https://github.com/thrishankkuntimaddi/my-rovers" target="_blank" rel="noopener">
-            <span class="mini-top"><span class="mini-tag">Hardware</span><i class="mini-code" data-code="76837" data-word="ROVER">:76837</i></span>
-            <h3>My Rovers</h3>
-            <p>Home-built robot rovers, driven from a tablet cockpit app I designed.</p>
-            <span class="mini-stack">Android · ESP32 · Arduino</span>
+          <a class="card mini reveal" href="https://thrishankkuntimaddi.github.io/trackpad/" target="_blank" rel="noopener">
+            <span class="mini-scene sc-trackpad" data-for="Trackpad" aria-hidden="true"><span class="tp-pad"><i></i><i></i><i></i></span><span class="tp-l"><b>Three fingers up</b>Mission Control on a Mac, Task View on Windows</span></span>
+            <span class="mini-top"><span class="mini-tag live">Live</span><i class="mini-code" data-code="79473" data-word="SWIPE">:79473</i></span>
+            <h3>Trackpad</h3>
+            <p>Turns an Android phone into a Bluetooth trackpad and keyboard. Nothing to install on the computer.</p>
+            <span class="mini-stack">Kotlin · Bluetooth HID</span>
           </a>
           <a class="card mini reveal" href="https://thrishankkuntimaddi.github.io/interstellar/" target="_blank" rel="noopener">
+            <span class="mini-scene shot" data-for="Interstellar" aria-hidden="true"><img src="assets/work/interstellar.webp" width="1600" height="950" alt="" loading="lazy" decoding="async"></span>
             <span class="mini-top"><span class="mini-tag live">Live</span><i class="mini-code" data-code="327" data-word="FAR">:327</i></span>
             <h3>Interstellar</h3>
-            <p>A 15-minute real-time 3D space journey with a flyable ship and a talking copilot.</p>
-            <span class="mini-stack">Three.js · GLSL shaders · Web Speech</span>
+            <p>A 15-minute real-time journey to a black hole, and a flight game with a talking copilot.</p>
+            <span class="mini-stack">Three.js · GLSL · Web Speech</span>
+          </a>
+          <a class="card mini reveal" href="https://github.com/thrishankkuntimaddi/my-rovers" target="_blank" rel="noopener">
+            <span class="mini-scene shot" data-for="RC Crawlers" aria-hidden="true"><img src="assets/work/rc-crawlers.webp" width="1500" height="1031" alt="" loading="lazy" decoding="async"></span>
+            <span class="mini-top"><span class="mini-tag">In development</span><i class="mini-code" data-code="76837" data-word="ROVER">:76837</i></span>
+            <h3>RC Crawlers</h3>
+            <p>A numbered series of home-built rovers, driven over Wi-Fi from a tablet cockpit app I designed.</p>
+            <span class="mini-stack">ESP32 · Arduino · Android</span>
+          </a>
+          <a class="card mini reveal" href="https://willai-564c9.web.app/" target="_blank" rel="noopener">
+            <span class="mini-scene shot" data-for="WillAI" aria-hidden="true"><img src="assets/work/willai.webp" width="1392" height="1091" alt="" loading="lazy" decoding="async"></span>
+            <span class="mini-top"><span class="mini-tag">Beta</span><i class="mini-code" data-code="9675" data-word="WORK">:9675</i></span>
+            <h3>WillAI</h3>
+            <p>Compares your job with today’s live openings, shows what AI already handles, and plans your next move.</p>
+            <span class="mini-stack">Node.js · PostgreSQL · Firebase · LLMs</span>
           </a>
         </div>
       </div>
@@ -551,7 +604,7 @@
             <div class="rv-panel" data-panel="summary">
               <p class="rv-big" data-k="post.p2">I build complete products: the real-time, secure backend and the interface people touch.</p>
               <p data-k="post.p3">Backend-leaning software engineer who ships end to end, strong in data structures, algorithms and system design. I care about systems that never lose an event and interfaces that never lose a person.</p>
-              <ul class="rv-facts"><li data-k="post.li0"><b>6</b>live products</li><li data-k="post.li1"><b>90%</b>fewer database ops on YorMenu</li><li data-k="post.li2"><b>8.41</b>GPA out of 10</li></ul>
+              <ul class="rv-facts"><li data-k="post.li0"><b>12</b>live products</li><li data-k="post.li1"><b>90%</b>fewer database ops on YorMenu</li><li data-k="post.li2"><b>8.41</b>GPA out of 10</li></ul>
             </div>
             <div class="rv-panel" data-panel="experience" hidden>
               <p class="rv-h" data-k="post.p4">Backend engineer · Oruinwan <span>Jun 2025 – Present</span></p>
@@ -569,8 +622,8 @@
               <p class="rv-sub" data-k="post.p7">Space debris avoidance and trajectory optimisation, as a playable 3D game.</p>
               <ul class="rv-list"><li data-k="post.li8">Screens launches against the public satellite and debris catalog with SGP4 orbit propagation.</li><li data-k="post.li9">Double DQN agent (PyTorch) with a safety check: 100% collision-free on 200 held-out scenarios, with 56× fewer screenings than brute force.</li></ul>
               <p class="rv-h" data-k="post.p8">YorMenu</p><p class="rv-sub" data-k="post.p9">Multi-tenant restaurant platform. Cut Firestore operations by 90%, from 3,00,000 to 30,000, and stayed on the free plan.</p>
-              <p class="rv-h" data-k="post.p10">LearnViaNotes</p><p class="rv-sub" data-k="post.p11">22 subjects and 150 coding problems, phone-first and offline-ready.</p>
-              <p class="rv-h" data-k="post.p12">Also</p><p class="rv-sub" data-k="post.p13">Expense Tracker, Interstellar, Ms. Minutes, Meditation, ClearMyMind, My Rovers.</p>
+              <p class="rv-h" data-k="post.p10">LearnViaNotes</p><p class="rv-sub" data-k="post.p11">A study platform with public notes for 22 subjects, groups, classrooms and revision tools.</p>
+              <p class="rv-h" data-k="post.p12">Also</p><p class="rv-sub" data-k="post.p13">Expense Tracker, WillAI, Interstellar, Hasta, Trackpad, RC Crawlers.</p>
             </div>
             <div class="rv-panel" data-panel="skills" hidden>
               <dl class="rv-skills">
@@ -715,10 +768,10 @@
   </button>
 
   <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
-  <script type="module" src="main.js?v=29"></script>
+  <script type="module" src="main.js?v=32"></script>
   <script type="module" src="lib/contact.js?v=1"></script>
   <script type="module" src="lib/live.js?v=5"></script>
-  <script type="module" src="lib/contrast.js?v=2"></script>
+  <script type="module" src="lib/contrast.js?v=4"></script>
   <script type="module" src="standard.js?v=4"></script>
 </body>
 </html>

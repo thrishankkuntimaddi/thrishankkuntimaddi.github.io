@@ -8,16 +8,15 @@
 export const PROJECTS = {
   'Oruinwan':        { world: 'future', w: 'square',   root: 64, n: [0, 7, 12, 16, 12, 19], s: 0.1 },
   'SentinelFlight':  { world: 'space',  w: 'sine',     root: 57, n: [0, 7, 14, 19, 26], s: 0.16, echo: true },
-  'Meditation':      { world: 'water',  w: 'sine',     root: 60, n: [12, 7, 4, 0], s: 0.3, echo: true },
+  'WillAI':          { world: 'water',  w: 'sine',     root: 60, n: [12, 7, 4, 0], s: 0.3, echo: true },
   'Expense Tracker': { world: 'sky',    w: 'triangle', root: 62, n: [0, 4, 7, 9, 12], s: 0.12 },
-  'ClearMyMind':     { world: 'joy',    w: 'triangle', root: 67, n: [12, 16, 19, 24, 19], s: 0.09 },
-  'My Rovers':       { world: 'mars',   w: 'square',   root: 48, n: [0, 0, 3, 5, 7], s: 0.1 },
+  'Hasta':           { world: 'joy',    w: 'triangle', root: 67, n: [12, 16, 19, 24, 19], s: 0.09 },
+  'RC Crawlers':     { world: 'mars',   w: 'square',   root: 48, n: [0, 0, 3, 5, 7], s: 0.1 },
   'LearnViaNotes':   { world: 'sketch', w: 'triangle', root: 60, n: [0, 2, 4, 5, 7], s: 0.12 },
   'Poelys':          { world: 'paper',  w: 'sine',     root: 64, n: [0, 7, 12, 16], s: 0.14, echo: true },
   'Interstellar':    { world: 'ice',    w: 'sine',     root: 69, n: [7, 12, 19, 12, 24], s: 0.2, echo: true },
   'YorMenu':         { world: 'village', w: 'triangle', root: 62, n: [0, 4, 7, 4, 9, 7], s: 0.12 },
-  'Parla':           { world: 'music',  w: 'sawtooth', root: 57, n: [0, 3, 7, 10, 12], s: 0.1 },
-  'Ms. Minutes':     { world: 'robots', w: 'square',   root: 72, n: [0, 0, -5, 0, 3], s: 0.08 },
+  'Trackpad':        { world: 'music',  w: 'sawtooth', root: 57, n: [0, 3, 7, 10, 12], s: 0.1 },
   'This website':    { world: 'core',   w: 'sine',     root: 60, n: [0, 7, 12, 19, 24], s: 0.12, echo: true },
 };
 let out = null;

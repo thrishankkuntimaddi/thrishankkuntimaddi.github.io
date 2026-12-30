@@ -5,7 +5,7 @@
    It flies in from deep space as it comes into view, settles
    in front of you, then dives past as you scroll on.
    ========================================================= */
-import { PROJECTS, projectName } from './tunes.js?v=22';
+import { PROJECTS, projectName } from './tunes.js?v=24';
 import { NAMES, isLoopWorld } from './worlds.js?v=25';
 
 let started = false;
@@ -13,7 +13,7 @@ export async function startDive({ calm, say }) {
   if (started || calm()) return;
   started = true;
   let U = null;
-  try { U = (await import('./infinity.js?v=22')).U; } catch { /* no scenes, still 3D */ }
+  try { U = (await import('./infinity.js?v=23')).U; } catch { /* no scenes, still 3D */ }
   const root = document.documentElement;
   root.classList.add('diving');
   const items = [...document.querySelectorAll('#work .project')].map((art, i) => {

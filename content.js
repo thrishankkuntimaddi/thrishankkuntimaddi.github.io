@@ -16,6 +16,7 @@ export const EMAIL = 'thrishankkuntimaddi@gmail.com';
 
 // Newest first. `v` must go up by one with every entry.
 export const CHANGELOG = [
+  { v: 6, date: '2026-12-30', items: ['The projects now show their real interfaces', 'New here: WillAI, Hasta and Trackpad', 'An index of where each project runs'] },
   { v: 5, date: '2026-11-17', items: ['27 universes now: every refresh deals a new one, no repeats until you have seen them all', 'The quick jump falls through all 27, with every project’s own tune', 'After the quick jump, scroll again to dive into each project in 3D'] },
   { v: 4, date: '2026-11-17', items: ['Pip falls, jumps, flies, changes colour and dresses up', 'Something new lives below the bottom of the page…'] },
   { v: 3, date: '2026-11-17', items: ['Universes & settings: see every look, and switch off glitches, motion or sound', 'Tap Pip to ask a question'] },
@@ -45,7 +46,7 @@ export const STORIES = {
       { d: 'Real-time messages at scale', fix: 'Load-tested with 10K+ simulated sessions; p95 latency went from 850 ms to 45 ms.' },
       { d: 'One interface from phone to desktop', fix: 'A single React 19 interface that adapts from a phone to a tablet split view to a desktop window.' },
     ],
-    numbers: [['1,091', 'commits'], ['45 ms', 'p95 message latency'], ['58', 'modules in the monorepo'], ['6', 'platforms']],
+    numbers: [['1,195', 'commits'], ['45 ms', 'p95 message latency'], ['58', 'modules in the monorepo'], ['6', 'platforms']],
   },
   expense: {
     name: 'Expense Tracker', code: '2274', word: 'CASH', live: 'https://expensetracker-in.web.app/', repo: 'https://github.com/thrishankkuntimaddi/ExpenseTracker',
@@ -88,7 +89,7 @@ export const STORIES = {
   learn: {
     name: 'LearnViaNotes', code: '66837', word: 'NOTES', live: 'https://www.learnvianotes.in/', repo: '', // private (learnvianotes)
     pip: 'No sign-up. Just learn. I like that.',
-    line: 'Interview prep: 22 subjects and 150 coding problems in four languages.',
+    line: 'A study platform: public notes for 22 subjects, with groups, classrooms and revision tools.',
     problem: 'Interview prep is scattered across tabs, and too often it sits behind a sign-up wall. The goal was one quick, focused sheet you can open and start learning from.',
     built: 'Notes for 22 subjects, from DSA and system design to machine learning and SQL, plus 150 coding problems with solutions in Python, C++, Java and JavaScript. Read-aloud, a focus timer, spaced repetition and offline use come built in.',
     decisions: [
@@ -120,14 +121,22 @@ export const ASK = [
   { k: ['resume', 'cv', 'pdf'], a: 'Here it is: always the latest version.', b: [['Open the resume', 'resume']] },
   { k: ['skill', 'stack', 'tech', 'react', 'typescript', 'language', 'know', 'tools', 'frontend', 'backend', 'full stack', 'fullstack'], a: 'Backend: Node.js, Express, Socket.IO, PostgreSQL, MongoDB, Redis and Docker. Security: JWT, OAuth 2.0, 2FA, AES-256-GCM and X25519. Frontend: React 19, TypeScript, Next.js, Tailwind, Three.js and WebGL. ML: Python, PyTorch and reinforcement learning.' },
   { k: ['design', 'ux', 'ui', 'figma', 'accessib', 'a11y'], a: 'UI/UX matters as much as the backend: design tokens, phone-first layouts, accessibility and motion that feels good the hundredth time. Every interface on this site, including me, was designed and coded by hand.' },
-  { k: ['project', 'built', 'portfolio', 'best', 'proud', 'show'], a: 'Four main ones: Oruinwan (team workspace), Expense Tracker (calm money app), SentinelFlight (rockets vs space debris) and LearnViaNotes (interview prep). Each has a story.', b: [['Oruinwan', 'story:oruinwan'], ['Expense Tracker', 'story:expense'], ['SentinelFlight', 'story:sentinel'], ['LearnViaNotes', 'story:learn']] },
-  { k: ['oruinwan', 'workspace', 'slack', 'chat', 'team'], a: 'Oruinwan is one workspace for a team’s chat, calls, tasks, notes and AI. It is Thrishank’s biggest build: 1,091 commits, end-to-end encryption, six platforms.', b: [['Read the story', 'story:oruinwan'], ['Open it ↗', 'https://oruinwan.poelys.com']] },
+  { k: ['project', 'built', 'portfolio', 'best', 'proud', 'show'], a: 'More than fifteen products so far. Four to start with: Oruinwan (team workspace), Expense Tracker (calm money app), SentinelFlight (rockets vs space debris) and LearnViaNotes (study platform). Each has a story.', b: [['Oruinwan', 'story:oruinwan'], ['Expense Tracker', 'story:expense'], ['SentinelFlight', 'story:sentinel'], ['LearnViaNotes', 'story:learn']] },
+  { k: ['oruinwan', 'workspace', 'slack', 'chat', 'team'], a: 'Oruinwan is one workspace for a team’s chat, calls, tasks, notes and AI. It is Thrishank’s biggest build: 1,195 commits, end-to-end encryption, six platforms.', b: [['Read the story', 'story:oruinwan'], ['Open it ↗', 'https://oruinwan.poelys.com']] },
   { k: ['expense', 'money', 'finance', 'budget', 'tracker'], a: 'Expense Tracker is a calm finance app. Type “chai 20 vada 15” and it logs two expenses. It runs on web, Android and desktop from one codebase.', b: [['Read the story', 'story:expense'], ['Open it ↗', 'https://expensetracker-in.web.app/']] },
   { k: ['sentinel', 'space', 'rocket', 'debris', 'orbit', 'satellite', 'reinforcement', 'rl', 'dqn'], a: 'SentinelFlight lets you launch real rockets past real orbital debris in 3D. Its AI copilot was 100% safe on 200 unseen tests.', b: [['Read the story', 'story:sentinel'], ['Open it ↗', 'https://sentinelflight.poelys.com/']] },
-  { k: ['learnvianotes', 'learn', 'notes', 'interview', 'dsa', 'prep'], a: 'LearnViaNotes covers 22 subjects and 150 coding problems in four languages, with no sign-up wall.', b: [['Read the story', 'story:learn'], ['Open it ↗', 'https://www.learnvianotes.in/']] },
+  { k: ['learnvianotes', 'learn', 'notes', 'interview', 'dsa', 'prep'], a: 'LearnViaNotes is a study platform: public notes for 22 subjects that open without an account, plus groups, classrooms, flashcards, quizzes and exam plans.', b: [['Read the story', 'story:learn'], ['Open it ↗', 'https://www.learnvianotes.in/']] },
   { k: ['yormenu', 'restaurant', 'menu'], a: 'YorMenu is a restaurant platform with separate screens for waiters, kitchen, billing and guests.', b: [['Open it ↗', 'https://yormenu.poelys.com/']] },
   { k: ['interstellar', 'journey', 'ship'], a: 'Interstellar is a 15-minute real-time 3D space journey with a flyable ship and a talking copilot, built with Three.js and GLSL shaders.', b: [['Open it ↗', 'https://thrishankkuntimaddi.github.io/interstellar/']] },
-  { k: ['minutes', 'companion', 'esp32', 'rover', 'robot', 'hardware', 'arduino'], a: 'There is hardware too: Ms. Minutes, an AI desk companion with an animated face, and My Rovers, home-built robot rovers driven from a tablet cockpit app.' },
+  { k: ['willai', 'career'], a: 'WillAI compares your job with today’s live openings, shows which tasks AI already handles, and builds a plan for your next move. It is in beta.', b: [['Open it ↗', 'https://willai-564c9.web.app/']] },
+  { k: ['hasta', 'gesture', 'hand', 'webcam'], a: 'Hasta lets you teach your computer your own hand gestures, and talk to it. Camera frames never leave the machine. Built with Python and MediaPipe.', b: [['Open it ↗', 'https://github.com/thrishankkuntimaddi/hasta']] },
+  { k: ['trackpad', 'bluetooth', 'mouse'], a: 'Trackpad turns an Android phone or tablet into a Bluetooth trackpad and keyboard for any computer, with nothing to install on the computer.', b: [['Open it ↗', 'https://thrishankkuntimaddi.github.io/trackpad/']] },
+  { k: ['nolauncher', 'launcher'], a: 'NoLauncher is an Android home screen with seven names, no icons, and daily time limits it holds you to. There is also Slate, a home screen for Android tablets.', b: [['Open it ↗', 'https://thrishankkuntimaddi.github.io/nolauncher/']] },
+  { k: ['slate', 'tablet'], a: 'Slate is a home screen for Android tablets, with folders, a dock and widget stacks. It is in beta.', b: [['Open it ↗', 'https://thrishankkuntimaddi.github.io/slatelauncher/']] },
+  { k: ['cooldown'], a: 'Email Cooldown shows which of your email accounts can send now and counts down the ones that can’t, live on every device.', b: [['Open it ↗', 'https://thrishankkuntimaddi.github.io/Email-Queue-Tracker-App/']] },
+  { k: ['meditation', 'meditate', 'breath', 'calm'], a: 'Meditation is a quiet breathing app that silences your other devices while you practise.', b: [['Open it ↗', 'https://thrishankkuntimaddi.github.io/Meditation/']] },
+  { k: ['clearmymind'], a: 'ClearMyMind is one smart bar to dump your thoughts, sort them, then clear them all away.', b: [['Open it ↗', 'https://thrishankkuntimaddi.github.io/clearmyMind/']] },
+  { k: ['minutes', 'companion', 'esp32', 'rover', 'robot', 'hardware', 'arduino'], a: 'There is hardware too: Ms. Minutes, an AI desk companion with an animated face, and RC Crawlers, home-built robot rovers driven from a tablet cockpit app.' },
   { k: ['poelys', 'studio', 'company'], a: 'Poelys is Thrishank’s product studio, running since 2025. Every product lives there, at poelys.com.', b: [['Visit poelys.com ↗', 'https://poelys.com']] },
   { k: ['experience', 'worked', 'career', 'intern', 'founder', 'years'], a: 'Founder and engineer of Oruinwan since June 2025, running Poelys. Before that, internships in Data Science & Machine Learning (2023) and AI with Python (2022).', b: [['See the resume', 'resume']] },
   { k: ['education', 'degree', 'college', 'university', 'study', 'studied', 'gpa', 'btech', 'graduat'], a: 'B.Tech in Computer Science & Engineering (Data Science) at MITS Madanapalle, 2021 to 2025, with a GPA of 8.41 out of 10.' },

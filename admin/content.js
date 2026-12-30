@@ -3,10 +3,10 @@
    Saved to site/content (public read, owner write) and
    applied on the site by lib/content-live.js.
    ========================================================= */
-import { PROJECTS_SEED } from '../lib/projects-seed.js?v=22';
-import { TEXT_SEED } from '../lib/text-seed.js?v=24';
-import { STORIES, ASK, ASK_SUGGEST, CHANGELOG } from '../content.js?v=24';
-import { keypad } from '../lib/content-live.js?v=22';
+import { PROJECTS_SEED } from '../lib/projects-seed.js?v=24';
+import { TEXT_SEED } from '../lib/text-seed.js?v=26';
+import { STORIES, ASK, ASK_SUGGEST, CHANGELOG } from '../content.js?v=26';
+import { keypad } from '../lib/content-live.js?v=24';
 import { BASE, LOOP, KITS, NAMES, isDarkWorld } from '../worlds.js?v=25';
 import { md, readMins } from '../lib/md.js?v=1';
 

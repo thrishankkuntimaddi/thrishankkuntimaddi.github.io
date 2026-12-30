@@ -9,8 +9,8 @@
    portfolio surface on the way. Quiet generated music.
    Loaded only when needed; drawn on one 2D canvas.
    ========================================================= */
-import { STORIES, EMAIL } from './content.js?v=24';
-import { PIP_WEAR } from './chapter.js?v=26';
+import { STORIES, EMAIL } from './content.js?v=26';
+import { PIP_WEAR } from './chapter.js?v=28';
 
 const TAU = Math.PI * 2;
 const rnd = (a = 1, b) => (b === undefined ? Math.random() * a : a + Math.random() * (b - a));
