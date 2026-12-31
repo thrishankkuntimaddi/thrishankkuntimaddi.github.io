@@ -13,7 +13,7 @@ export async function startDive({ calm, say }) {
   if (started || calm()) return;
   started = true;
   let U = null;
-  try { U = (await import('./infinity.js?v=23')).U; } catch { /* no scenes, still 3D */ }
+  try { U = (await import('./infinity.js?v=24')).U; } catch { /* no scenes, still 3D */ }
   const root = document.documentElement;
   root.classList.add('diving');
   const items = [...document.querySelectorAll('#work .project')].map((art, i) => {

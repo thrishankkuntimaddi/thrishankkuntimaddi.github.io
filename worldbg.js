@@ -21,7 +21,7 @@ function once() { cancelAnimationFrame(raf); draw(performance.now() + 4000); }
 export async function setWorldBg(id, calm = false) {
   cur = id; still = calm;
   if (!isLoopWorld(id)) { cancelAnimationFrame(raf); if (cv) cv.hidden = true; return; }
-  if (!U) { try { U = (await import('./infinity.js?v=23')).U; } catch { return; } }
+  if (!U) { try { U = (await import('./infinity.js?v=24')).U; } catch { return; } }
   if (cur !== id) return; // the universe changed while loading
   if (!cv) {
     cv = document.createElement('canvas'); cv.className = 'world-bg'; cv.setAttribute('aria-hidden', 'true');

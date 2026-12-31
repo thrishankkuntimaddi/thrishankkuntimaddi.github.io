@@ -9,7 +9,7 @@
    6. The 30-second version for people in a hurry
    ========================================================= */
 import { playTune, projectName } from './tunes.js?v=24';
-import { GOATCOUNTER, EMAIL, CHANGELOG, STORIES, ASK, ASK_SUGGEST, ASK_FALLBACK, OCCASIONS } from './content.js?v=26';
+import { GOATCOUNTER, EMAIL, CHANGELOG, STORIES, ASK, ASK_SUGGEST, ASK_FALLBACK, OCCASIONS } from './content.js?v=27';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const PIP_FACE = '<svg class="mini-pip" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><circle class="mp-body" cx="60" cy="62" r="44"/><ellipse class="mp-eye" cx="45" cy="56" rx="8" ry="11"/><ellipse class="mp-eye" cx="75" cy="56" rx="8" ry="11"/><circle class="mp-pupil" cx="46" cy="59" r="5"/><circle class="mp-pupil" cx="76" cy="59" r="5"/><path class="mp-mouth" d="M48 80q12 10 24 0"/></svg>';
@@ -213,7 +213,7 @@ export function initChapter(ctx) {
       + `<h3><i>2</i>What I built</h3><p>${esc(s.built)}</p>`
       + `<h3><i>3</i>Decisions, and why</h3><ol class="story-list">${s.decisions.map((x) => `<li><b>${esc(x.d)}</b> ${esc(x.why)}</li>`).join('')}</ol>`
       + `<h3><i>4</i>What was hard</h3><ul class="story-list hard">${s.hard.map((x) => `<li><b>${esc(x.d)}.</b> ${esc(x.fix)}</li>`).join('')}</ul></div>`
-      + `<footer class="sheet-foot"><a class="btn btn-gloss btn-sm" href="${s.live}" target="_blank" rel="noopener">Open live ↗</a><a class="btn btn-paper btn-sm" href="${s.repo}" target="_blank" rel="noopener">Code</a><button class="btn btn-paper btn-sm story-next" type="button">Next: ${esc(STORIES[next].name)} →</button></footer>`;
+      + `<footer class="sheet-foot"><a class="btn btn-gloss btn-sm" href="${s.live}" target="_blank" rel="noopener">Open live ↗</a>${s.repo ? `<a class="btn btn-paper btn-sm" href="${s.repo}" target="_blank" rel="noopener">Code</a>` : ''}<button class="btn btn-paper btn-sm story-next" type="button">Next: ${esc(STORIES[next].name)} →</button></footer>`;
     wireClose(storyDlg);
     storyDlg.querySelector('.story-next').addEventListener('click', () => openStory(next));
     open(storyDlg);

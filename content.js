@@ -87,22 +87,22 @@ export const STORIES = {
     numbers: [['23,805', 'tracked objects'], ['100%', 'safe on 200 unseen tests'], ['56×', 'fewer screenings'], ['15 ms', 're-screening a plan']],
   },
   learn: {
-    name: 'LearnViaNotes', code: '66837', word: 'NOTES', live: 'https://www.learnvianotes.in/', repo: '', // private (learnvianotes)
-    pip: 'No sign-up. Just learn. I like that.',
+    name: 'LearnViaNotes', code: '66837', word: 'NOTES', live: 'https://www.learnvianotes.in/', repo: '', // private
+    pip: 'Read first, sign up later. I like that.',
     line: 'A study platform: public notes for 22 subjects, with groups, classrooms and revision tools.',
-    problem: 'Interview prep is scattered across tabs, and too often it sits behind a sign-up wall. The goal was one quick, focused sheet you can open and start learning from.',
-    built: 'Notes for 22 subjects, from DSA and system design to machine learning and SQL, plus 150 coding problems with solutions in Python, C++, Java and JavaScript. Read-aloud, a focus timer, spaced repetition and offline use come built in.',
+    problem: 'Study material is scattered across tabs, and reading a page once is not the same as remembering it. Notes sit in one app, flashcards in another, the exam plan on paper and the class in a chat group.',
+    built: 'I built the first version: a free study site with notes for 22 subjects and 150 coding problems solved in Python, C++, Java and JavaScript. It has since grown into a full platform, built together with others. Those notes are still free to read without an account. With one, you can write your own notes, join groups and classes, review flashcards, take quizzes, plan for an exam, and ask AI about notes you can read.',
     decisions: [
-      { d: 'Sign-in is optional.', why: 'Progress stays on the device until someone chooses to sign in, and only then does it sync. Nothing stands between a learner and the first page.' },
-      { d: 'Every code example is run before it ships.', why: 'Python, C++, Java, JavaScript and SQL examples are executed at build time and their output is checked. All four versions of an algorithm must print the same thing.' },
-      { d: 'Content as data, not pages.', why: 'Subjects live in a database as structured blocks rendered by a few reusable components, so every subject looks the same in light and dark mode.' },
-      { d: 'Rebuilt phone-first.', why: 'Most revision happens on a phone, so tinted categories and sticky filters were designed for one thumb first.' },
+      { d: 'Reading needs no account.', why: 'Every public note opens straight away and can be read aloud. An account is only for the parts that need to know who you are, such as your own notes, groups and reviews.' },
+      { d: 'A weekly rhythm, not a daily streak.', why: 'Breaking a streak makes people give up. You pick the days you plan to study, a missed day is never shown as a loss, and the count does not reset.' },
+      { d: 'Your notes start private.', why: 'You choose whether to share a note with named people, by link or with everyone. Readers of a public note see the published version, not your draft.' },
+      { d: 'Copies always carry credit.', why: 'Anyone can fork a public note unless its author turns that off. The copy names the original author, and that line cannot be removed.' },
     ],
     hard: [
-      { d: 'Notes that look different in every subject', fix: 'All topic HTML is normalised into one small style vocabulary.' },
-      { d: 'Wrong code in study material', fix: 'C++ is compiled with sanitizers and every snippet is validated on each content build; failures are rejected.' },
+      { d: 'AI answers that never leak a private note', fix: 'Notes you cannot open are filtered out in the database before the search runs, and every answer names the notes it used. A security test asks 1,000 random questions as different people and fails on a single leak.' },
+      { d: 'Moving the old site without losing its notes', fix: 'All 907 pages became ordinary public notes, stored as Markdown and synced on each deploy. A note someone has since edited in the app is left alone.' },
     ],
-    numbers: [['22', 'subjects'], ['150', 'coding problems'], ['4', 'languages per solution'], ['0', 'sign-up walls']],
+    numbers: [['22', 'subjects'], ['900+', 'public notes'], ['150', 'coding problems'], ['4', 'languages per solution']],
   },
 };
 
