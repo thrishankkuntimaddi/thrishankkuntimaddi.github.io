@@ -99,15 +99,23 @@ async function paintPanel(p, L) {
 /* ---------- The music: written for this fall, in D minor, landing in D major ---------- */
 export function playScore(ctx, plan, at) {
   const out = ctx.createGain(), comp = ctx.createDynamicsCompressor(); out.gain.value = 0.5;
-  comp.threshold.value = -16; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.16; out.connect(comp).connect(ctx.destination);
+  comp.threshold.value = -12; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.16; const lim = ctx.createWaveShaper(), trim = ctx.createGain(); trim.gain.value = 0.72; // rounds off peaks instead of distorting
+  lim.curve = Float32Array.from({ length: 2049 }, (_, i) => { const x = i / 1024 - 1, a = Math.abs(x); return Math.sign(x) * (a < 0.6 ? a : 0.6 + 0.36 * Math.tanh((a - 0.6) / 0.36)); });
+  out.connect(comp).connect(trim).connect(lim).connect(ctx.destination);
   const buf = (sec, f) => { const b = ctx.createBuffer(2, ctx.sampleRate * sec, ctx.sampleRate); for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * f(i / d.length); } return b; };
-  const noiseB = buf(1.5, () => 1), hall = ctx.createConvolver(), wet = ctx.createGain(); hall.buffer = buf(2.6, (x) => (1 - x) ** 3); wet.gain.value = 0.34; hall.connect(wet).connect(comp);
+  const noiseB = buf(1.5, () => 1), hall = ctx.createConvolver(), wet = ctx.createGain(); hall.buffer = buf(3.6, (x) => (1 - x) ** 3); wet.gain.value = 0.42; hall.connect(wet).connect(comp);
   const T = (b) => at + b * SPB, hz = (m) => 440 * 2 ** ((m - 69) / 12);
   const env = (t, peak, a, d, to = out, send = 0) => { const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); g.connect(to); if (send) { const s = ctx.createGain(); s.gain.value = send; g.connect(s).connect(hall); } return g; };
   const osc = (type, f, t, len, to, det = 0) => { const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); o.detune.value = det; o.connect(to); o.start(t); o.stop(t + len); return o; };
   const noise = (t, len, type, f, q, to) => { const n = ctx.createBufferSource(), fl = ctx.createBiquadFilter(); n.buffer = noiseB; n.loop = true; fl.type = type; fl.frequency.setValueAtTime(f, t); fl.Q.value = q; n.connect(fl).connect(to); n.start(t, Math.random()); n.stop(t + len); return fl; };
   const kick = (b, v = 1) => { const t = T(b), o = osc('sine', 165, t, 0.4, env(t, 0.95 * v, 0.002, 0.3)); o.frequency.exponentialRampToValueAtTime(42, t + 0.11); noise(t, 0.03, 'highpass', 2500, 0.5, env(t, 0.18 * v, 0.001, 0.015)); };
   const snare = (b, v = 1) => { const t = T(b); noise(t, 0.25, 'bandpass', 1900, 0.6, env(t, 0.5 * v, 0.001, 0.15, out, 0.3)); osc('triangle', 190, t, 0.15, env(t, 0.3 * v, 0.001, 0.09)).frequency.exponentialRampToValueAtTime(120, t + 0.1); };
+  // the big voices: low brass, war drums, a choir singing "ah", and air sucked in before a hit
+  const bite = ctx.createWaveShaper(); bite.curve = Float32Array.from({ length: 513 }, (_, i) => Math.tanh((i / 256 - 1) * 3.2)); bite.connect(out); { const s = ctx.createGain(); s.gain.value = 0.55; bite.connect(s).connect(hall); }
+  const brass = (b, notes, beats, v = 1) => { const t = T(b), len = beats * SPB, lp = ctx.createBiquadFilter(), g = ctx.createGain(); lp.type = 'lowpass'; lp.Q.value = 1.5; lp.frequency.setValueAtTime(160, t); lp.frequency.exponentialRampToValueAtTime(700 + 1900 * v, t + 0.09); lp.frequency.exponentialRampToValueAtTime(190, t + len); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2 * v, t + 0.035); g.gain.setValueAtTime(0.2 * v, t + len * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t + len); lp.connect(g).connect(bite); for (const n of notes) for (const d of [-13, 0, 12]) { const o = osc('sawtooth', hz(n) * 0.97, t, len + 0.02, lp, d); o.frequency.exponentialRampToValueAtTime(hz(n), t + 0.07); } };
+  const drum = (b, v = 1) => { const t = T(b), o = osc('sine', 118, t, 0.8, env(t, 0.75 * v, 0.003, 0.6, out, 0.45)); o.frequency.exponentialRampToValueAtTime(46, t + 0.16); noise(t, 0.2, 'lowpass', 620, 0.8, env(t, 0.5 * v, 0.001, 0.11, out, 0.5)); };
+  const choir = (b, notes, beats, v) => { const t = T(b), len = beats * SPB, g = ctx.createGain(), s = ctx.createGain(), lfo = ctx.createOscillator(), wob = ctx.createGain(); lfo.frequency.value = 5.2; wob.gain.value = 9; lfo.connect(wob); lfo.start(t); lfo.stop(t + len + 0.3); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.14); g.gain.setValueAtTime(v, t + len - 0.06); g.gain.linearRampToValueAtTime(0.0001, t + len + 0.24); s.gain.value = 1.1; g.connect(out); g.connect(s).connect(hall); for (const [fq, q, a] of [[730, 5, 1], [1150, 7, 0.55], [2700, 9, 0.22]]) { const bp = ctx.createBiquadFilter(), ga = ctx.createGain(); bp.type = 'bandpass'; bp.frequency.value = fq; bp.Q.value = q; ga.gain.value = a; bp.connect(ga).connect(g); for (const n of notes) for (const d of [-8, 7]) wob.connect(osc('sawtooth', hz(n), t, len + 0.3, bp, d).detune); } };
+  const gasp = (b, beats, v) => { const t = T(b - beats), len = beats * SPB, g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + len - 0.02); g.gain.linearRampToValueAtTime(0, t + len); g.connect(out); noise(t, len, 'bandpass', 500, 0.8, g).frequency.exponentialRampToValueAtTime(5200, t + len); };
   const hat = (b, v) => { const t = T(b); noise(t, 0.05, 'highpass', 8200, 0.7, env(t, v, 0.001, 0.03)); };
   // two beats a chord: Dm Bb F C | Dm Bb Gm A | Dm Bb F C | Gm A, then the silence
   const CH = [[38, 3], [34, 4], [41, 4], [36, 4], [38, 3], [34, 4], [31, 3], [33, 4], [38, 3], [34, 4], [41, 4], [36, 4], [31, 3], [33, 4]];
@@ -118,14 +126,27 @@ export function playScore(ctx, plan, at) {
     g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05, t + 0.06); g.gain.setValueAtTime(0.05, t + len - 0.05); g.gain.linearRampToValueAtTime(0.0001, t + len); s.gain.value = 0.7; lp.connect(g).connect(out); g.connect(s).connect(hall);
     for (const n of [root + 12, root + 19, root + 24 + third, root + 24]) for (const d of [-9, 8]) osc('sawtooth', hz(n), t, len + 0.02, lp, d);
   }
+  for (let k = 0; k < CH.length; k++) { // the choir joins on the third big project, and climbs an octave after the drop
+    const [root, third] = CH[k], b = k * 2, up = b >= 16 ? 12 : 0;
+    if (b >= 4 && b !== 14) choir(b, [root + 24 + up, root + 24 + third + up, root + 31 + up], k === CH.length - 1 ? 1 : 2, 0.05 + 0.13 * smooth(4, 26, b));
+    if (b < 8 || b === 16 || b === 20 || b === 24) brass(b, [root - (root > 36 ? 12 : 0), root, root + 7, root + 12], 2, b < 8 ? 0.8 : 1);
+  }
+  choir(14, [57, 61, 64], 2, 0.1);                         // one held chord while the drums drop out...
+  brass(26, [33, 45, 52, 57], 1, 1); gasp(16, 2, 0.34);     // ...and a breath in, before everything comes back
+  for (const b of [2, 4, 6]) gasp(b, 0.75, 0.16);
+  for (let b = 0; b < VOID; b += 0.5) { if (b >= 14 && b < 16) continue; const q = b % 2; if (q === 0 || q === 0.5 || q === 1.5 || b >= 20) drum(b, (q === 0 ? 1 : 0.5) * (b < 8 ? 0.8 : 1)); }
+  for (let b = 25; b < VOID; b += 0.25) drum(b, 0.3 + (b - 25) * 0.3);
   for (let s = 0; s < VOID * 4; s++) {
     const b = s / 4, [root, third] = chord(b), t = T(b), push = smooth(0, 24, b);
-    if (s % 2 === 0) { const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 5; lp.frequency.setValueAtTime(260 + push * 1500, t); lp.frequency.exponentialRampToValueAtTime(140, t + SPB * 0.45); lp.connect(env(t, 0.34, 0.004, SPB * 0.42)); osc('sawtooth', hz(root + (s % 8 === 6 ? 12 : 0)), t, SPB * 0.5, lp); osc('sine', hz(root - (root > 36 ? 12 : 0)), t, SPB * 0.5, lp); }
+    if (s % 2 === 0 && !(b >= 14 && b < 16)) { const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 5; lp.frequency.setValueAtTime(260 + push * 1500, t); lp.frequency.exponentialRampToValueAtTime(140, t + SPB * 0.45); lp.connect(env(t, 0.34, 0.004, SPB * 0.42)); osc('sawtooth', hz(root + (s % 8 === 6 ? 12 : 0)), t, SPB * 0.5, lp); osc('sine', hz(root - (root > 36 ? 12 : 0)), t, SPB * 0.5, lp); }
     // the lead: each project plays its own tune, pulled into the chord we are on
     const c = plan.find((x) => b >= x.b0 - 1e-6 && b < x.b1 - 1e-6), tune = PROJECTS[c?.name]?.n || [0, 7, 12, 15, 19, 24];
     const tones = [0, third, 7, 12, 12 + third, 19, 24, 24 + third], want = tune[s % tune.length], note = tones.reduce((m, x) => (Math.abs(x - want) < Math.abs(m - want) ? x : m));
-    if (b >= 2) osc(b < 16 ? 'triangle' : 'square', hz(root + 24 + note + (b >= 20 ? 12 : 0)), t, 0.3, env(t, b < 16 ? 0.11 : 0.032 + push * 0.02, 0.003, 0.16, out, 0.5));
+    if (b >= 2) osc(b < 16 ? 'triangle' : 'square', hz(root + 24 + note + (b >= 20 ? 12 : 0)), t, 0.3, env(t, b < 16 ? 0.08 : 0.024 + push * 0.016, 0.003, 0.16, out, 0.5));
     if (b >= 8) hat(b, s % 4 === 2 ? 0.14 : 0.06);
+    const still = b >= 14 && b < 16;                       // the breath before the drop: no drums, no bass
+    { const o = [0, 0, third, 0, 7, 0, third, 0][s % 8]; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900 + push * 2400; lp.connect(env(t, (s % 4 ? 0.05 : 0.09) + push * 0.04, 0.004, 0.1, out, 0.3)); for (const d of [-7, 7]) osc('sawtooth', hz(root + 12 + o), t, 0.13, lp, d); } // bowed strings, digging in
+    if (still) continue;
     if (s % 4 === 0 || (b >= 16 && s % 2 === 0)) kick(b, s % 4 ? 0.6 : 1);
     if (b < 24 ? s % 8 === 4 : true) snare(b, b < 24 ? 1 : 0.25 + (b - 24) * 0.24);
   }
@@ -133,8 +154,28 @@ export function playScore(ctx, plan, at) {
   { const t = T(18), len = (VOID - 18) * SPB, g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + len); g.gain.setValueAtTime(0, t + len + 0.01); g.connect(out); noise(t, len + 0.02, 'bandpass', 400, 1.6, g).frequency.exponentialRampToValueAtTime(7500, t + len); }
   // the held breath, then the ground
   { const t = T(VOID); osc('sine', hz(86), t, SPB * 1.1, env(t, 0.03, SPB * 0.7, SPB * 0.3, out, 1)); }
-  { const t = T(END), o = osc('sine', 120, t, 1.8, env(t, 1, 0.003, 1.5)); o.frequency.exponentialRampToValueAtTime(30, t + 0.6); noise(t, 0.7, 'lowpass', 900, 0.5, env(t, 0.8, 0.002, 0.4, out, 0.6)); for (const n of [38, 50, 57, 62, 66, 69, 74]) osc('triangle', hz(n), t, 2.6, env(t, 0.1, 0.006, 2.3, out, 0.8)); }
+  { const t = T(END); for (const [fq, v] of [[130, 1], [62, 0.7]]) osc('sine', fq, t, 2.6, env(t, v, 0.003, 2.3)).frequency.exponentialRampToValueAtTime(27, t + 0.8); noise(t, 0.9, 'lowpass', 1100, 0.5, env(t, 0.95, 0.002, 0.6, out, 0.8)); noise(t, 1.5, 'highpass', 4200, 0.5, env(t, 0.26, 0.002, 1.4, out, 0.7)); }
+  drum(END, 1); brass(END, [26, 38, 45, 50, 54], 5, 1); choir(END, [62, 66, 69, 74], 4.5, 0.2);
+  for (const [n, a] of [[50, 0.2], [62, 0.16], [69.2, 0.08], [77.6, 0.05], [84.1, 0.03]]) osc('sine', hz(n), T(END), 4.4, env(T(END), a, 0.004, 4, out, 0.8)); // a great bell
+  // loudness: starts held back, grows, sinks before the drop, and saves the most for the ground
+  for (const [b, v] of [[0, 0.3], [7.9, 0.4], [14, 0.34], [15.95, 0.3], [16, 0.46], [26.9, 0.56], [27.9, 0.56], [28, 0.72]]) b ? out.gain.linearRampToValueAtTime(v, T(b)) : out.gain.setValueAtTime(v, T(0));
   return { stop(sec = 0.2) { const t = ctx.currentTime; for (const g of [out, wet]) { g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + sec); } setTimeout(() => comp.disconnect(), sec * 1000 + 100); } };
+}
+
+/** Renders the score to a buffer. assets/fall.mp3 was made with this (it is too heavy to play live on a phone): after
+    changing the music, or the number of universes, render it again. Without the file, the score is played live. */
+export const renderScore = async (plan, small) => { try { const rate = small ? 32000 : 44100, off = new OfflineAudioContext(2, Math.ceil(rate * (END * SPB + 4.6)), rate); playScore(off, plan, 0); return await off.startRendering(); } catch { return null; } };
+async function loadTrack() {
+  try {
+    const res = await fetch('assets/fall.mp3?v=1'); if (!res.ok) return null;
+    const buf = await new OfflineAudioContext(2, 1, 44100).decodeAudioData(await res.arrayBuffer()), d = buf.getChannelData(0);
+    let i = 0; while (i < d.length && Math.abs(d[i]) < 0.02) i++;   // mp3 decoders add a little silence: find the first hit, so the cuts stay on it
+    return { buf, from: Math.max(0, i / buf.sampleRate - 0.001) };
+  } catch { return null; }
+}
+function playTrack(ctx, track, at) {
+  const src = ctx.createBufferSource(), g = ctx.createGain(); src.buffer = track.buf; src.connect(g).connect(ctx.destination); src.start(at, track.from);
+  return { stop(sec = 0.2) { const t = ctx.currentTime; g.gain.setValueAtTime(1, t); g.gain.linearRampToValueAtTime(0, t + sec); src.stop(t + sec + 0.05); } };
 }
 
 /* ---------- The picture ---------- */
@@ -151,7 +192,7 @@ const POST = {
 
 /** Build everything ahead of time. Returns { plan, run(), dispose() }. */
 export async function prepare({ projects, worlds, isDark, U, land, small = false }) {
-  const looks = new Map(), look = (w, ed) => { const k = `${w}|${ed || ''}`; if (!looks.has(k)) looks.set(k, lookOf(w, ed || 'morning', isDark(w))); return looks.get(k); };
+  const loading = loadTrack(), looks = new Map(), look = (w, ed) => { const k = `${w}|${ed || ''}`; if (!looks.has(k)) looks.set(k, lookOf(w, ed || 'morning', isDark(w))); return looks.get(k); };
   const plan = makePlan(projects, worlds, look), rand = rng(4242), breathe = () => new Promise((r) => setTimeout(r, 0));
   const canvas = document.createElement('canvas'); canvas.className = 'fall-gl';
   const gl = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
@@ -240,7 +281,7 @@ export async function prepare({ projects, worlds, isDark, U, land, small = false
     for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r)); // on screen first, then the downbeat
     return new Promise((done) => {
       const begin = performance.now() + 60; let skip = 0, seen = null, landed = false;
-      const music = ctx ? playScore(ctx, plan, ctx.currentTime + 0.06) : null, late = ctx ? Math.min(0.2, ctx.outputLatency || 0) : 0;
+      const music = ctx ? (track ? playTrack(ctx, track, ctx.currentTime + 0.06) : playScore(ctx, plan, ctx.currentTime + 0.06)) : null, late = ctx ? Math.min(0.2, ctx.outputLatency || 0) : 0;
       const beatNow = () => (performance.now() - begin) / 1000 / SPB - late / SPB + skip;
       const quit = (ev) => { if (ev.type === 'keydown' && ev.key !== 'Escape') return; const b = beatNow(); if (b > 1 && b < VOID - 0.5) { skip += VOID + 0.3 - b; music?.stop(0.25); } };
       host.addEventListener('click', quit); addEventListener('keydown', quit);
@@ -266,5 +307,6 @@ export async function prepare({ projects, worlds, isDark, U, land, small = false
   for (const c of plan) if (c.panel) gl.initTexture(c.panel.material.map);
   for (const b of [0.9, 5, 11.5, 18, 23, 26.9, 27.6]) { draw(b); await breathe(); }
   gl.getContext().finish();
+  const track = await loading;
   return { plan, canvas, draw, run, dispose, size };
 }

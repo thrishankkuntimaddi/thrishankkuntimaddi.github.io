@@ -1157,7 +1157,7 @@ async function shatterScreen(cx, cy) {
 let fallReady = null;
 const landing = () => { const hr = new Date().getHours(); return { world: glitchAll() ? 'pixel' : 'paper', ed: PREFS.edition || (hr >= 5 && hr < 11 ? 'morning' : hr >= 11 && hr < 17 ? 'noon' : hr >= 17 && hr < 21 ? 'dusk' : 'night') }; };
 const warmFall = () => (fallReady ||= (async () => {
-  const [F, inf, chap] = await Promise.all([import('./fall.js?v=1'), import('./infinity.js?v=24'), import('./chapter.js?v=29').catch(() => null)]);
+  const [F, inf, chap] = await Promise.all([import('./fall.js?v=2'), import('./infinity.js?v=24'), import('./chapter.js?v=29').catch(() => null)]);
   const land = landing();
   const fall = await F.prepare({ projects: FALL.map((p) => ({ ...p, world: PROJECTS[p.name]?.world || p.world })), worlds: WORLDS, isDark: isDarkWorld, U: inf.U, land, small: isSmall() });
   return { fall, inf, chap, land };
