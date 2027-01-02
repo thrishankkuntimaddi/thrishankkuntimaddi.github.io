@@ -9,8 +9,8 @@
    ========================================================= */
 import { readPublic } from './lib/firebase.js?v=2';
 import { md, esc, readMins, plainText } from './lib/md.js?v=1';
-import { ALL, NAMES, isLoopWorld, isDarkWorld, isDesigned } from './worlds.js?v=25';
-import { setWorldBg } from './worldbg.js?v=23';
+import { ALL, NAMES, isLoopWorld, isDarkWorld, isDesigned } from './worlds.js?v=26';
+import { setWorldBg } from './worldbg.js?v=24';
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement;

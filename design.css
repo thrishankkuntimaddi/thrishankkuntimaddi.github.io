@@ -480,6 +480,94 @@
 [data-world="unsloped"] .facts b { display: inline-block; padding-bottom: 4px; border-bottom: 3px double currentColor; }
 [data-world="unsloped"] .ticker { color: #DDB866; } [data-world="unsloped"] .ticker span { color: #DDB866; }
 
+/* Manual · the instruction sheet in the box: white paper, black line drawings, big step numbers,
+   and one yellow that only ever marks the part that matters */
+[data-world="manual"] {
+  --paper: #fff; --tint: #f0f0ee; --ink: #000; --muted: #333; --faint: #555;
+  --line: #000; --line-2: #000; --card: #fff;
+  --accent: #ffd91a; --accent-2: #000; --accent-3: #ffd91a; --accent-deep: #000; --shadow: transparent; --ok: #000;
+  --display: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif; --sans: var(--display); --mono: var(--display); --hand: var(--display);
+  --r: 8px; --r-sm: 6px; --surface: #fff; --on-accent: #000;
+  --t-w: 800; --t-track: -0.045em; --t-lh: .98; --t-scale: 1.28; --h-scale: 1.1; --em-color: #000; --em-bg: linear-gradient(transparent 13%, #ffd91a 13% 93%, transparent 93%);
+  --c-bg: transparent; --c-border: 0 solid transparent; --c-r: 0; --c-hover: none;
+  --b-r: 6px; --b-h: 50px; --b-w: 600; --b-size: 16px; --b-border: 3px solid #000; --b-hover: none;
+  --b2-border: 0 solid transparent; --b2-deco: underline 2px;
+  --chip-r: 0; --num-display: none; --head-cols: 1fr; --head-rule: 0 solid transparent;
+  --hero-cols: 1.15fr .85fr; --section-pad: clamp(72px, 11vh, 130px); --grain: 0; --tilt-k: 0;
+}
+[data-world="manual"] :is(.doodle, .ticker, .sticker, .stamp, .note-a, .tape, .morse, .mini-code, .readout) { display: none; }
+[data-world="manual"] :is(.edition-tag, .p-num, .mini-tag, .win-bar, .win-foot, .spec dt, .list-card b, .nav-links a) { text-transform: none; letter-spacing: 0; }
+[data-design][data-world="manual"] .edition-tag { padding: 0; border: 0; font-size: 15px; color: #000; }
+[data-world="manual"] .edition-tag .dot { display: none; }
+[data-world="manual"] .nav { background: #fff; border-bottom: 3px solid #000; }
+[data-world="manual"] .nav-links a:not(.btn) { font-size: 15px; font-weight: 600; border: 0; background: none; box-shadow: none; color: #000; }
+[data-world="manual"] .nav-links a:not(.btn):hover { background: #ffd91a; }
+[data-world="manual"] .brand-mark { border: 3px solid #000; background: #ffd91a; color: #000; }
+[data-world="manual"] .btn.btn-paper { padding-inline: 8px; }
+[data-world="manual"] .btn:hover { background: #ffd91a; }
+[data-world="manual"] .btn.btn-gloss:hover { background: #000; color: #fff; }
+/* marked with a highlighter */
+[data-world="manual"] :is(.hero-title, .ms-title, .sec-head h2, .contact-card h2, .poelys-big) em { font-weight: 800; font-style: normal; color: #000; background: linear-gradient(transparent 13%, #ffd91a 13% 93%, transparent 93%); padding: 0 .08em; }
+/* screens are drawn: thick outline, a thinner one inside, and the hero's stands on a desk */
+[data-world="manual"] .window { border: 4px solid #000; border-radius: 12px; box-shadow: none; }
+[data-world="manual"] .window::after { display: none; }
+[data-world="manual"] .window :is(.win-bar, .win-foot) { background: #fff; color: #000; font-size: 13px; }
+[data-world="manual"] .window .win-bar { border-bottom: 3px solid #000; }
+[data-world="manual"] .window .win-foot { border-top: 3px solid #000; }
+[data-world="manual"] .hero .win-foot { padding-left: 30%; }
+[data-world="manual"] .hero .win-foot span:nth-child(-n+2) { display: none; }
+[data-world="manual"] .win-bar i { background: #000; border: 0; width: 8px; height: 8px; }
+[data-world="manual"] .win-tag { font-style: normal; font-weight: 800; letter-spacing: -0.02em; background: #ffd91a; border: 3px solid #000; border-radius: 4px; color: #000; box-shadow: none; }
+[data-world="manual"] .hero-visual { padding-bottom: 92px; border-bottom: 4px solid #000; }
+[data-world="manual"] .hero-visual::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 150px; height: 96px; margin-left: -75px;
+  background: linear-gradient(#000, #000) 43px 0/4px 64px, linear-gradient(#000, #000) 103px 0/4px 64px, linear-gradient(#000, #000) 0 60px/47px 4px, linear-gradient(#000, #000) 103px 60px/47px 4px, linear-gradient(#000, #000) 0 60px/4px 36px, linear-gradient(#000, #000) 146px 60px/4px 36px; background-repeat: no-repeat; }
+[data-world="manual"] .polaroid { left: -7%; bottom: -4px; width: 31%; padding: 0; border: 4px solid #000; border-radius: 12px 12px 0 0; box-shadow: none; transform: none; overflow: hidden; }
+[data-world="manual"] .polaroid:hover { transform: none; }
+[data-world="manual"] .polaroid img { border-radius: 0; filter: grayscale(1) contrast(1.08); }
+[data-world="manual"] .polaroid figcaption { padding: 5px 0; border-top: 4px solid #000; background: #ffd91a; color: #000; font-size: 15px; font-weight: 600; }
+[data-world="manual"] .facts { padding-top: 0; }
+[data-world="manual"] .facts span { color: #000; font-size: 14px; }
+/* projects are the steps */
+[data-world="manual"] #work { counter-reset: step; }
+[data-world="manual"] .project-card { counter-increment: step; padding: 0; }
+[data-world="manual"] .project-card .p-num { font-size: 0; line-height: 1; }
+[data-world="manual"] .project-card .p-num::before { content: counter(step); font-weight: 800; font-size: clamp(96px, 11vw, 150px); line-height: .8; letter-spacing: -0.06em; color: #000; }
+[data-world="manual"] .project-card h3 { margin-top: 20px; }
+[data-world="manual"] .chips { gap: 4px 0; }
+[data-design][data-world="manual"] .chips li { border: 0; padding: 0; font-size: 15px; font-weight: 600; }
+[data-world="manual"] .chips li:not(:last-child)::after { content: ","; margin-right: .35em; }
+[data-world="manual"] :is(.poelys-card, .about-grid .card) { padding: 0; }
+[data-world="manual"] .poelys-links a { border-bottom: 0; font-size: 16px; padding-block: 7px; color: #000; }
+[data-world="manual"] .poelys-links a:hover { background: #ffd91a; }
+/* more work is the parts list */
+[data-world="manual"] .pile { display: block; border-top: 3px solid #000; }
+[data-world="manual"] .mini { display: grid; gap: 4px 32px; padding: 16px 0; background: none; transform: none; }
+[data-world="manual"] .mini:hover { background: #ffd91a; transform: none; }
+[data-world="manual"] .mini h3 { font-size: 21px; letter-spacing: -0.02em; }
+[data-world="manual"] .mini p { color: #000; font-size: 16px; }
+[data-world="manual"] .mini-stack { margin: 0; padding: 0; font-size: 14px; color: #000; }
+[data-design][data-world="manual"] .mini-tag { border: 0; padding: 0; background: none; font-size: 14px; color: #000; }
+@media (min-width: 981px) {
+  [data-world="manual"] .mini { grid-template-columns: 190px minmax(0, 1fr) 230px 120px; align-items: baseline; }
+  [data-world="manual"] .mini h3 { order: 1; } [data-world="manual"] .mini p { order: 2; } [data-world="manual"] .mini-stack { order: 3; } [data-world="manual"] .mini-top { order: 4; }
+}
+[data-world="manual"] .about-grid { gap: 64px; }
+[data-world="manual"] .about-lede { font-weight: 600; }
+[data-world="manual"] .contact-card { text-align: left; padding: 0; }
+[data-world="manual"] .contact-card :is(.contact-actions, .socials) { justify-content: flex-start; }
+[data-world="manual"] :is(.plaque, .plaque i.decoded) { border-radius: 0; box-shadow: none; }
+@media (max-width: 980px) { [data-world="manual"] .polaroid { left: 0; } }
+/* paper lies flat: no tilted cards, punched holes or dashed lines */
+[data-world="manual"] .card { --tilt: 0deg !important; }
+.js[data-world="manual"] .polaroid.reveal { transform: none; }
+.js[data-world="manual"] .polaroid.reveal.in, .js[data-world="manual"] .polaroid.reveal.in:hover, .js[data-world="manual"] .card.reveal.in:hover { transform: none; }
+[data-world="manual"] .project-card::before, [data-world="manual"] .project-card::after { display: none; }
+[data-world="manual"] .project-card { background: none; border-radius: 0; }
+[data-world="manual"] :is(.spec h3, .list-card h3) { font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+[data-world="manual"] :is(.spec dl div, .list-card li) { border-top: 0; padding: 7px 0; font-size: 16px; color: #000; }
+[data-world="manual"] :is(.spec dt, .list-card b) { font-size: 15px; padding-top: 0; }
+@media (max-width: 980px) { [data-world="manual"] .spec dl div, [data-world="manual"] .list-card li { padding: 9px 0; } }
+
 /* =========================================================
    READABILITY — shared pieces that keep their own surface.
    In dark universes --ink is light, but a few pieces stay on a

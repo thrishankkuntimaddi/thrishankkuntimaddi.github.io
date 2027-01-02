@@ -5,7 +5,7 @@
    index.html, main.js and chapter.js read on load.
    ========================================================= */
 import { OCCASIONS } from './content.js?v=27';
-import { LOOP, KITS, NAMES, COPY, isDarkWorld, isDesigned } from './worlds.js?v=25';
+import { LOOP, KITS, NAMES, COPY, isDarkWorld, isDesigned } from './worlds.js?v=26';
 import { U as LOOP_SCENES } from './infinity.js?v=24';
 import { PIP_WEAR, GETUPS, SHADES } from './chapter.js?v=29';
 
@@ -30,7 +30,8 @@ if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('#osNote').hidden 
 
 const ROWS = [
   { key: 'motion', on: (p) => p.motion === 'calm', set: (v) => { prefs.motion = v ? 'calm' : undefined; }, name: 'Calm mode', what: 'No auto-scrolling, glitches, drifting leaves or moving parts. Everything is still there, just still.' },
-  { key: 'glitch', on: (p) => p.glitch !== false, set: (v) => { prefs.glitch = v ? undefined : false; }, name: 'Glitches', what: 'The screen tearing between universes on refresh, halfway down and at the end.' },
+  { key: 'glitch', on: (p) => p.glitch !== false, set: (v) => { prefs.glitch = v ? undefined : false; }, name: 'Glitch at the bottom', what: 'The screen tearing into another universe when you reach the end of the page.' },
+  { key: 'glitchAll', on: (p) => p.glitchAll === true && p.glitch !== false, set: (v) => { prefs.glitchAll = v ? true : undefined; if (v) prefs.glitch = undefined; }, name: 'Glitches everywhere', what: 'Also on refresh and halfway down the page. Off unless you turn it on.' },
   { key: 'sound', on: (p) => p.sound !== false, set: (v) => { prefs.sound = v ? undefined : false; }, name: 'Sound', what: 'Glitch, game and Pip sounds. They only ever play after you have touched the page.' },
   { key: 'tour', on: (p) => p.tour !== false, set: (v) => { prefs.tour = v ? undefined : false; }, name: 'Auto-tour', what: 'The page scrolling itself. Off, it waits for you; the ▶ button still starts it.' },
   { key: 'pip', on: (p) => p.pip !== false, set: (v) => { prefs.pip = v ? undefined : false; }, name: 'Pip', what: 'The little guide who walks about, pulls faces and talks.' },
@@ -47,7 +48,7 @@ $('#rows').addEventListener('click', (e) => {
   const b = e.target.closest('[data-row]'); if (!b) return;
   const r = ROWS.find((x) => x.key === b.dataset.row);
   r.set(!r.on(prefs)); save();
-  if (r.key === 'motion') { drawRows(); return; } // calm mode changes the notes on other rows
+  if (r.key === 'motion' || r.key === 'glitch' || r.key === 'glitchAll') { drawRows(); return; } // these change other rows too
   // flip in place so the knob slides instead of the row being redrawn
   const on = r.on(prefs);
   b.setAttribute('aria-checked', String(on));
@@ -75,6 +76,7 @@ const DESIGN_FONTS = {
   mars: 'Space Grotesk, DM Mono · rust markers',
   liquid: 'SF Pro / Inter · frosted glass, capsules', monolith: 'Inter · near-black slabs, one gold button',
   unslop: 'Newsreader, Instrument Sans · blue ink, double rule', unsloped: 'Newsreader, Instrument Sans · red khata cover, ledger pages',
+  manual: 'Libre Franklin · black line drawings, one yellow',
 };
 LOOP.forEach((id) => WORLDS.push({ id, name: NAMES[id], dark: true, fonts: DESIGN_FONTS[id], about: LOOP_SCENES[id]?.tag || '', h: `${COPY[id].h2} ${COPY[id].h3}`, cta: COPY[id].cta }));
 // The four signature looks, also whole-site universes (and free kits below)
@@ -83,6 +85,7 @@ const KIT_ABOUT = {
   monolith: 'Calm, premium: near-black slabs, 3px corners, one gold button with a specular top light.',
   unslop: 'The household hisaab notebook: paper, blue ink, totals closed with a double rule.',
   unsloped: 'The red cloth bahi-khata: a gold-stamped cover, cream ledger pages with the red margin.',
+  manual: 'The instruction sheet in the box: white paper, thick black lines, big step numbers, and yellow on the part that matters.',
 };
 KITS.forEach((id) => WORLDS.push({ id, name: NAMES[id], dark: isDarkWorld(id), kit: true, fonts: DESIGN_FONTS[id], about: KIT_ABOUT[id], h: `${COPY[id].h2} ${COPY[id].h3}`, cta: COPY[id].cta }));
 const EDITIONS = [

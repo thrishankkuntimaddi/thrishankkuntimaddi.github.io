@@ -5,9 +5,9 @@
    two glitches change the colours and reveal a final scene, and the
    3D gravity scenes change with each section.
    ========================================================= */
-import { ALL, BASE, LOOP, KITS, NAMES, COPY, isLoopWorld, isDarkWorld, isDesigned } from './worlds.js?v=25';
-import { setWorldBg } from './worldbg.js?v=23';
-import { playTune, PROJECTS } from './tunes.js?v=24';
+import { ALL, BASE, LOOP, KITS, NAMES, COPY, isLoopWorld, isDarkWorld, isDesigned } from './worlds.js?v=26';
+import { setWorldBg } from './worldbg.js?v=24';
+import { PROJECTS } from './tunes.js?v=24';
 import { load as loadSite, effective, mergePrefs } from './lib/site-config.js?v=5';
 import { loadContent, applyContent } from './lib/content-live.js?v=25';
 const root = document.documentElement;
@@ -28,6 +28,9 @@ try { PREFS = JSON.parse(localStorage.getItem('tk-prefs')) || {}; } catch { /* p
 PREFS = mergePrefs(PREFS, SITE);
 if (PREFS.edition && root.dataset.edition !== PREFS.edition && !/[?&]edition=/.test(location.search)) root.dataset.edition = PREFS.edition;
 const calm = () => osReduced.matches || PREFS.motion === 'calm';
+// Glitches play only at the very bottom (the final scene and the footer's Shift button). A visitor can
+// turn them on everywhere (refresh, "More work", after the quick jump) in the settings, or off completely.
+const glitchAll = () => PREFS.glitchAll === true && PREFS.glitch !== false;
 const isSmall = () => innerWidth < 980;
 // The standard universe (standard.css) is the calm one: no auto-tour, no story glitches, no 3D scene.
 const isStd = () => root.dataset.world === 'standard';
@@ -61,7 +64,7 @@ let visits = 1;
 try { visits = (parseInt(localStorage.getItem('tk-visits'), 10) || 0) + 1; localStorage.setItem('tk-visits', String(visits)); } catch { /* private mode */ }
 const hour = new Date().getHours();
 $('#greeting').textContent = hour >= 5 && hour < 12 ? 'Good morning' : hour >= 12 && hour < 17 ? 'Good afternoon' : hour >= 17 && hour < 22 ? 'Good evening' : 'Hello, night owl';
-/* Universes: 31 of them (worlds.js). Each has its own fonts, shapes and wording; the 22 from the
+/* Universes: 32 of them (worlds.js). Each has its own fonts, shapes and wording; the 22 from the
    endless loop also turn the page dark and draw their scene behind it (worldbg.js). */
 // Every refresh and glitch deals from all of them; the Studio's ticked universes only decide the
 // first open of a visit, by local time (index.html).
@@ -98,7 +101,7 @@ function markWorld(name) {
 }
 // Where "Shift universe" goes, as chosen in the Studio: any universe, light ones, dark ones or the signature looks.
 function shiftTarget() {
-  const LIGHT = BASE.concat(['liquid', 'unslop', 'unsloped']), DARKS = LOOP.concat(['monolith']);
+  const LIGHT = BASE.concat(['liquid', 'unslop', 'unsloped', 'manual']), DARKS = LOOP.concat(['monolith']);
   const pool = { light: LIGHT, dark: DARKS, kits: KITS }[STD.shiftTo];
   if (!pool) return nextWorld();
   const left = pool.filter((w) => w !== root.dataset.world);
@@ -455,8 +458,8 @@ function viewSection() {
   const mid = innerHeight / 2;
   return $$('main > section, #post').find((el) => { if (el.hidden) return false; const r = el.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
 }
-function glitch(ms, label, midpoint, settle) {
-  if (calm() || glitching || PREFS.glitch === false) {
+function glitch(ms, label, midpoint, settle, atBottom = false) {
+  if (calm() || glitching || PREFS.glitch === false || !(atBottom || glitchAll())) {
     if (!glitching && settle) setWorld(PREFS.world || settle, true); // still land in the right universe, just without the effect
     midpoint?.(); return Promise.resolve();
   }
@@ -704,13 +707,13 @@ $$('[data-morse]').forEach((el) => {
 }
 
 /* ---------------------------------------------------------
-   The two glitches. 1: as the tour passes "More work" the
-   colours change while the page keeps moving. 2: at the very
+   The two glitches. 1 (only with glitches on everywhere): as the tour passes
+   "More work" the colours change while the page keeps moving. 2: at the very
    end they change again and the final scene is revealed.
    --------------------------------------------------------- */
 const postEl = $('#post');
 const moreEl = $('#more');
-const story = { warned: false, first: calm(), finale: calm() };
+const story = { warned: !glitchAll(), first: calm() || !glitchAll(), finale: calm() };
 const finale = { get fired() { return story.finale; } };
 let holdTour = false, pendingNormal = false, jumped = false, looping = false;
 if (!calm() && !isStd()) postEl.hidden = true;
@@ -720,8 +723,8 @@ function storyTick() {
     postEl.hidden = false;
     if (STD.endGlitch !== false && !story.finale && !tour.glide && maxScroll() > 200 && scrollY >= maxScroll() - 3) {
       story.finale = true; story.first = true;
-      glitch(3000, 'FINAL SCENE', () => { prevEdition = settings.universe; nextEdition(); return postEl; })
-        .then(() => { tour.on = false; tour.done = true; tour.speed = 0; game.start(); });
+      glitch(3000, 'FINAL SCENE', () => { prevEdition = settings.universe; nextEdition(); return postEl; }, undefined, true)
+        .then(() => { tour.on = false; tour.done = true; tour.speed = 0; game.start(); warmFall(); });
     }
     return;
   }
@@ -741,9 +744,10 @@ function storyTick() {
       postEl.hidden = false;
       scrollTo(0, postEl.getBoundingClientRect().top + scrollY - 68); // swapped in behind the static, so nobody sees a jump
       return postEl;
-    }).then(() => {
+    }, undefined, true).then(() => {
       holdTour = false; tour.on = false; tour.done = true; tour.speed = 0;
       game.start(); // Pip leaves the corner and becomes the player
+      warmFall();
     });
   }
 }
@@ -762,7 +766,7 @@ function enterLoop() {
   })).catch((err) => { looping = false; tour.held = false; console.warn('[loop]', err); });
 }
 document.addEventListener('click', (e) => {
-  if (e.target.closest('[data-act="shift"]')) { glitch(1700, '', null, shiftTarget()); return; } // a deliberate disturbance: leave for another universe
+  if (e.target.closest('[data-act="shift"]')) { glitch(1700, '', null, shiftTarget(), true); return; } // a deliberate disturbance: leave for another universe
   if (e.target.closest('[data-act="replay"]')) { tour.done = false; tour.held = false; glideTo(0, 1600, () => { tour.resumeAt = performance.now() + 800; }); }
 });
 
@@ -1064,11 +1068,11 @@ const snd = (() => {
 
 /* ---------------------------------------------------------
    Quick jump. The screen cracks and shatters, then we fall
-   back to the top through every project, each in a different
-   universe and shown in 3D: the big ones slowly, the small
-   ones in a blur. Pip crashes on the way (dot matrix, crash
-   text, erased, redrawn) and we land in the normal look with
-   the colours for the visitor's local time.
+   back to the top through every universe in one 3D drop, cut
+   to its own music (fall.js): the main projects get two beats,
+   the smaller ones one, the rest half. The music stops, and the
+   last hole opens onto the page, in the colours for the
+   visitor's local time.
    --------------------------------------------------------- */
 const FALL = [ // in falling order. Every project is its own universe; t = how long we stay in it (ms): some linger, some flash past
   { name: 'Oruinwan', line: 'One workspace for a team: chat, calls, tasks, notes and AI.', code: '83267', win: 0, t: 4000, world: 'paper', ed: 'morning', bits: ['chat', 'calls', 'tasks', 'notes', '@ai', 'React 19'] },
@@ -1084,38 +1088,8 @@ const FALL = [ // in falling order. Every project is its own universe; t = how l
   { name: 'Trackpad', line: 'An Android phone as a Bluetooth trackpad.', code: '79473', glyph: '▭', t: 760, world: 'blueprint', ed: 'night', bits: ['tap', 'swipe'] },
   { name: 'This website', line: 'The one you are falling through.', code: '4373', glyph: '▚', t: 400, world: 'sketch', ed: 'noon', bits: ['you', 'are', 'here'] },
 ];
-// The fall in order: each project in its own universe (tunes.js), and every other universe as a quick
-// flash in between, so all 27 show in about the same time as before.
-function fallPlan() {
-  const total = FALL.reduce((t, p) => t + p.t, 0), FLASH = 170;
-  const projects = FALL.map((p) => ({ ...p, world: PROJECTS[p.name]?.world || p.world }));
-  const used = new Set(projects.map((p) => p.world));
-  const rest = WORLDS.filter((w) => !used.has(w)).sort(() => Math.random() - 0.5);
-  const scale = Math.max(0.6, (total - rest.length * FLASH) / total);
-  const plan = [];
-  projects.forEach((p, i) => {
-    plan.push({ ...p, t: Math.round(p.t * scale) });
-    const gaps = projects.length - 1 - i;
-    if (gaps > 0) for (let k = Math.ceil(rest.length / gaps); k > 0 && rest.length; k--) plan.push({ flash: true, world: rest.shift(), ed: p.ed, t: FLASH });
-  });
-  return plan;
-}
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const fallEl = $('#fall'), fallStage = $('#fallStage'), fallTerm = $('#fallTerm');
-function pipMatrix() { // Pip as a flickering grid of 0s and 1s
-  const rows = [];
-  for (let y = -6; y <= 6; y++) {
-    let line = '';
-    for (let x = -13; x <= 13; x++) {
-      const inside = (x / 13) ** 2 + (y / 6) ** 2 <= 1, eye = Math.abs(Math.abs(x) - 5) <= 1.5 && y >= -3 && y <= 0, mouth = y === 3 && Math.abs(x) <= 3;
-      line += !inside ? ' ' : eye ? '█' : mouth ? '▄' : Math.random() < 0.82 ? (Math.random() < 0.5 ? '0' : '1') : ' ';
-    }
-    rows.push(line);
-  }
-  return rows.concat(['      ║          ║', '    ▄▄╝          ╚▄▄']).join('\n');
-}
-const CRASH = [' ____________', '|  ________  |', '| |        | |', '| |________| |', '|    ____    |', '|___|____|___|', '', 'A problem has been detected and Pip will', 'shut down to prevent damage.', '', 'collecting universes for crash dump...', 'saving your place...', 'dumping memory to disk...', 'erasing...'];
-const PIP_ASCII = ['    .-""""""-.', '   /  O    O  \\', '  |     __     |', '   \\   \\__/   /', "    '-......-'", '      |    |', '     _|    |_'].join('\n');
+const fallEl = $('#fall');
 // A still copy of what is on screen (nav + current section), used as the picture on every piece of glass.
 function snapshotView() {
   const snap = document.createElement('div'); snap.className = 'snap';
@@ -1178,7 +1152,16 @@ async function shatterScreen(cx, cy) {
   snd.glass(); snd.boom(1);
   setTimeout(() => { shards.querySelectorAll('.shard').forEach((e) => e.remove()); }, 1700);
 }
-async function typeOut(el, text, perTick = 3, ms = 14) { for (let i = 0; i < text.length; i += perTick) { el.textContent += text.slice(i, i + perTick); if (i % 9 === 0) snd.key(); await wait(ms); } }
+// The fall itself is fall.js: a 3D drop through every universe, cut to its own music. It is built ahead of
+// time (when the final scene opens), so the jump starts at once.
+let fallReady = null;
+const landing = () => { const hr = new Date().getHours(); return { world: glitchAll() ? 'pixel' : 'paper', ed: PREFS.edition || (hr >= 5 && hr < 11 ? 'morning' : hr >= 11 && hr < 17 ? 'noon' : hr >= 17 && hr < 21 ? 'dusk' : 'night') }; };
+const warmFall = () => (fallReady ||= (async () => {
+  const [F, inf, chap] = await Promise.all([import('./fall.js?v=1'), import('./infinity.js?v=24'), import('./chapter.js?v=29').catch(() => null)]);
+  const land = landing();
+  const fall = await F.prepare({ projects: FALL.map((p) => ({ ...p, world: PROJECTS[p.name]?.world || p.world })), worlds: WORLDS, isDark: isDarkWorld, U: inf.U, land, small: isSmall() });
+  return { fall, inf, chap, land };
+})().catch((err) => { console.warn('[fall] no 3D fall here:', err?.message || err); return null; }));
 async function quickJump(ev) {
   if (falling || glitching) return;
   if (calm()) { scrollTo(0, 0); return; }
@@ -1186,113 +1169,44 @@ async function quickJump(ev) {
   unlockSound();
   const r = $('#jumpBtn').getBoundingClientRect();
   const cx = ev?.clientX || r.left + r.width / 2, cy = ev?.clientY || r.top + r.height / 2;
-  const shards = $('#fallShards');
   fallEl.dataset.edition = settings.universe; fallEl.dataset.world = root.dataset.world;
 
   // 1. the screen breaks where it was hit
+  const building = warmFall();
   await shatterScreen(cx, cy);
-  setWorld('paper', false); // neutral base, so each scene shows only its own universe
-  scrollTo(0, 0);           // we are already back at the top, hidden behind the fall
+  const ready = await building; fallReady = null;
+  const land = ready?.land || landing();
+  // the page waits behind the fall, already at the top and in the look we land in
+  setWorld(land.world, true); setEdition(land.ed);
+  scrollTo(0, 0);
 
-  // 2. fall. Pip tumbles in the middle the whole way; the universes rush past and Pip is redrawn in each one's style
-  const faller = $('#fallPip'), flash = $('#fallFlash'), windows = $$('.project .window');
-  // Every universe shows on the way down: the projects in their own, the rest as quick flashes in between.
-  const [inf, chap] = await Promise.all([import('./infinity.js?v=24').catch(() => null), import('./chapter.js?v=29').catch(() => null)]);
-  if (inf && !document.querySelector('link[data-inf]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'infinity.css?v=22'; l.dataset.inf = '1'; document.head.append(l); }
-  const plan = fallPlan();
-  faller.innerHTML = pip.querySelector('svg').outerHTML.replace('</svg>', `<g class="pip-wear">${chap?.PIP_WEAR || ''}</g>${inf?.EMO_SVG || ''}</svg>`);
-  faller.hidden = false; faller.className = 'fall-pip';
-  const actx$ = () => (soundOn ? actx : null);
-  // The scene of a dark universe is drawn behind the fall.
-  const bg = document.createElement('canvas'); bg.className = 'fall-bg'; fallEl.prepend(bg);
-  const bgc = bg.getContext('2d'); let bgWorld = '', bgS = {}, bgRaf = 0; const bgT0 = performance.now();
-  const sizeBg = () => { bg.width = innerWidth; bg.height = innerHeight; };
-  sizeBg();
-  const drawBg = (now) => { bgRaf = requestAnimationFrame(drawBg); if (!inf?.U?.[bgWorld]) { bgc.clearRect(0, 0, bg.width, bg.height); return; } try { inf.U[bgWorld].draw(bgc, bg.width, bg.height, (now - bgT0) / 1000, bgS, 2.5, [], 0.3); } catch { /* keep falling */ } };
-  bgRaf = requestAnimationFrame(drawBg);
-  const MOODS = ['wow', 'laugh', 'scared', 'happy', 'cool', 'love', 'wow', 'scared'];
-  const pose = (world, side) => { // Pip's face and place change with every universe
-    const emo = inf?.U?.[world]?.emo || MOODS[(Math.random() * MOODS.length) | 0];
-    faller.className = `fall-pip pip-loop emo ${inf?.EMO_CLASS?.[emo] || ''}`;
-    faller.dataset.getup = emo === 'cool' ? 'sun' : '';
-    if (inf?.TINT?.[emo]) faller.style.setProperty('--pip-tint', inf.TINT[emo]); else faller.style.removeProperty('--pip-tint');
-    faller.style.setProperty('--fx', `${(side < 0 ? 58 + Math.random() * 26 : 16 + Math.random() * 26).toFixed(1)}%`);
-    faller.style.setProperty('--fy', `${(26 + Math.random() * 46).toFixed(1)}%`);
-  };
-  snd.riser(plan.reduce((t, p) => t + p.t, 0) / 1000);
-  const burst = (big) => { // a flash, a jolt and a spray of shards as we break into the next universe
-    flash.animate([{ opacity: big ? 1 : 0.8 }, { opacity: 0 }], { duration: big ? 420 : 200, easing: 'ease-out' });
-    fallStage.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${(Math.random() - 0.5) * 22}px,${(Math.random() - 0.5) * 22}px)` }, { transform: 'translate(0,0)' }], { duration: 170 });
-    const wrap = document.createElement('div');
-    wrap.innerHTML = Array.from({ length: big ? 22 : 11 }, () => `<b style="--a:${(Math.random() * 360).toFixed(0)}deg;--s:${(22 + Math.random() * 90).toFixed(0)}px;--t:${(0.4 + Math.random() * 0.4).toFixed(2)}s;clip-path:polygon(${(Math.random() * 40).toFixed(0)}% 0,100% ${(30 + Math.random() * 50).toFixed(0)}%,${(Math.random() * 60).toFixed(0)}% 100%)"></b>`).join('');
-    shards.appendChild(wrap); setTimeout(() => wrap.remove(), 900);
-  };
-  for (const [n, p] of plan.entries()) {
-    const side = n % 2 ? 1 : -1, fast = p.t < 900, loopW = isLoopWorld(p.world);
-    fallEl.dataset.edition = p.ed; fallEl.dataset.world = p.world; fallEl.toggleAttribute('data-dark', loopW);
-    faller.dataset.world = p.world; faller.dataset.edition = p.ed; faller.toggleAttribute('data-loop', loopW);
-    bgWorld = loopW ? p.world : ''; bgS = {};
-    pose(p.world, p.flash ? (Math.random() < 0.5 ? 1 : -1) : side);
-    const scene = document.createElement('div');
-    scene.className = `fall-scene${p.world === 'sketch' ? ' sketch' : ''}${fast ? ' fast' : ''}${p.flash ? ' flash' : ''}`; scene.dataset.world = p.world; scene.dataset.edition = p.ed;
-    if (loopW) { scene.setAttribute('data-loop', ''); scene.setAttribute('data-dark', ''); }
-    if (p.flash) scene.innerHTML = `<p class="fs-kicker">Universe</p><p class="fs-name">${WORLD_NAMES[p.world]}</p>`;
-    else {
-      let preview = '';
-      if (p.win != null && windows[p.win]) { const c = windows[p.win].cloneNode(true); c.className = 'window'; c.querySelector('.note')?.remove(); preview = c.outerHTML; }
-      else preview = `<div class="window"><div class="win-bar"><i></i><i></i><i></i><span>${p.name.toUpperCase().replace(/[^A-Z]/g, '')}.SYS</span><b>LIVE</b></div><p class="fall-glyph">${p.glyph}</p></div>`;
-      const words = [p.name, `:${p.code}`, ...p.bits, ...p.bits];
-      scene.innerHTML = `<div class="fs-rings">${'<i></i>'.repeat(6)}</div><p class="fs-name">${p.name}</p><p class="fs-name b">${p.name}</p>`
-        + `<div class="fs-bits">${words.map((w, k) => `<i style="--a:${((k / words.length) * 360 + Math.random() * 25).toFixed(0)}deg;--d:${(-Math.random() * 1.1).toFixed(2)}s">${w}</i>`).join('')}</div>`
-        + `<div class="fall-card ${side < 0 ? 'L' : 'R'}"><div class="card fall-inner">${preview}<div class="fall-text"><p class="p-num">:${p.code} · ${WORLD_NAMES[p.world]}</p><h3>${p.name}</h3><p>${p.line}</p></div></div></div>`;
-      if (SITE.motion.tunes !== false) playTune(actx$(), p.name, fast);
-    }
-    fallStage.appendChild(scene);
-    if (n && !p.flash) burst();
-    if (p.flash) snd.crack(); else { snd.whoosh(Math.min(0.7, p.t / 1000), fast ? 0.35 : 0.55); if (n && !fast) snd.boom(0.35); }
-    await scene.animate(p.flash ? [
-      { transform: 'scale(.4)', opacity: 0 }, { transform: 'scale(1)', opacity: 1, offset: 0.3 }, { transform: 'scale(2.6)', opacity: 0 },
-    ] : [
-      { transform: `scale(.08) rotate(${side * -18}deg)`, opacity: 0, filter: 'blur(6px)', easing: 'cubic-bezier(.1,.8,.3,1)' },
-      { transform: `scale(1) rotate(${side * -2}deg)`, opacity: 1, filter: 'blur(0px)', offset: fast ? 0.36 : 0.16, easing: 'linear' },
-      { transform: `scale(1.18) rotate(${side * 3}deg)`, opacity: 1, filter: 'blur(0px)', offset: fast ? 0.64 : 0.86, easing: 'cubic-bezier(.7,0,.9,.4)' },
-      { transform: `scale(6) rotate(${side * 20}deg)`, opacity: 0, filter: 'blur(10px)' },
-    ], { duration: p.t }).finished;
-    scene.remove();
-  }
-  cancelAnimationFrame(bgRaf); bg.remove(); fallEl.removeAttribute('data-dark');
-  faller.className = 'fall-pip'; faller.removeAttribute('data-loop'); faller.style.removeProperty('--fx'); faller.style.removeProperty('--fy');
-
-  // 3. the crash landing, on an old amber CRT: Pip flickers into pixels, then a grid of digits, the crash screen, erased, redrawn, power off
-  burst(true); snd.boom(1); snd.glass();
-  fallEl.className = 'fall crashing crt'; fallEl.dataset.world = 'paper';
-  faller.classList.add('still'); snd.hum(15);
-  for (let i = 0; i < 13; i++) { faller.dataset.world = i % 2 ? 'paper' : 'pixel'; if (i % 3 === 0) snd.crack(); await wait(120); }
-  faller.hidden = true; faller.innerHTML = '';
-  for (let i = 0; i < 18; i++) { fallTerm.textContent = pipMatrix(); if (i % 2 === 0) snd.key(); await wait(115); }
-  fallTerm.textContent = ''; snd.beep(440, 0.25); await wait(500);
-  await typeOut(fallTerm, `${CRASH.slice(0, 6).join('\n')}\n\n`, 3, 24); await wait(450);
-  await typeOut(fallTerm, `${CRASH.slice(7, 9).join('\n')}\n\n`, 1, 26); await wait(500);
-  for (const line of CRASH.slice(10)) { await typeOut(fallTerm, `${line}\n`, 1, 24); await wait(520); }
-  fallTerm.textContent += '█'; await wait(1400);
-  while (fallTerm.textContent.length > 1) { fallTerm.textContent = fallTerm.textContent.slice(0, -Math.ceil(fallTerm.textContent.length / 16)); if (Math.random() < 0.4) snd.key(); await wait(55); }
-  for (let i = 0; i < 7; i++) { fallTerm.textContent = i % 2 ? ' ' : '█'; await wait(330); }
-  fallTerm.textContent = PIP_ASCII; snd.beep(660, 0.12); await wait(120); snd.beep(990, 0.18);
-  await wait(2000);
-  snd.powerDown();
-  await fallTerm.animate([{ transform: 'scale(1,1)', filter: 'brightness(1)' }, { transform: 'scale(1.1,.006)', filter: 'brightness(3)', offset: 0.55 }, { transform: 'scale(.004,.006)', filter: 'brightness(4)', offset: 0.85 }, { transform: 'scale(0,0)', filter: 'brightness(1)' }], { duration: 700, easing: 'ease-in', fill: 'forwards' }).finished;
-  fallTerm.textContent = ''; fallTerm.getAnimations().forEach((a) => a.cancel());
-  await wait(220);
-
-  // 4. land in the Pixel universe, in the colours for the local time. It turns back to normal once the page scrolls down.
-  const hr = new Date().getHours();
-  setWorld('pixel', true);
-  setEdition(PREFS.edition || (hr >= 5 && hr < 11 ? 'morning' : hr >= 11 && hr < 17 ? 'noon' : hr >= 17 && hr < 21 ? 'dusk' : 'night'));
-  snd.chime();
-  await fallEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: 'ease-out' }).finished;
+  // 2. fall, on the beat, with Pip tumbling in front; the last hole opens onto the page. A click or Esc skips to the landing.
+  if (ready) {
+    const { fall, inf, chap } = ready, faller = $('#fallPip');
+    if (!document.querySelector('link[data-inf]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'infinity.css?v=22'; l.dataset.inf = '1'; document.head.append(l); }
+    faller.innerHTML = pip.querySelector('svg').outerHTML.replace('</svg>', `<g class="pip-wear">${chap?.PIP_WEAR || ''}</g>${inf.EMO_SVG || ''}</svg>`);
+    faller.hidden = false; faller.className = 'fall-pip in3d';
+    // let the page's own 3D scene draw once in its new look while the screen is dark, then rest until we land
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))));
+    engine?.setPaused?.(true);
+    fallEl.className = 'fall falling3d';
+    const MOODS = ['wow', 'scared', 'laugh', 'wow', 'happy', 'cool'];
+    await fall.run({
+      host: fallEl, pip: faller, ctx: soundOn && actx?.state === 'running' ? actx : null,
+      onWorld: (c) => { // Pip is redrawn in each universe's style, with a face to match
+        const world = c?.world || land.world, emo = c ? inf.U[world]?.emo || MOODS[(Math.random() * MOODS.length) | 0] : 'calm';
+        faller.dataset.world = world; faller.dataset.edition = c?.ed || land.ed; faller.toggleAttribute('data-loop', isLoopWorld(world));
+        faller.className = `fall-pip in3d pip-loop emo ${inf.EMO_CLASS?.[emo] || ''}`; faller.dataset.getup = emo === 'cool' ? 'sun' : '';
+        if (inf.TINT?.[emo]) faller.style.setProperty('--pip-tint', inf.TINT[emo]); else faller.style.removeProperty('--pip-tint');
+      },
+      onLand: () => document.querySelector('main').animate([{ transform: 'translateY(-26px) scale(1.035)' }, { transform: 'translateY(9px) scale(.996)', offset: 0.45 }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.2,.8,.3,1)' }),
+    });
+    engine?.setPaused?.(isLoopWorld(root.dataset.world) || isStd());
+    faller.hidden = true; faller.innerHTML = ''; faller.className = 'fall-pip'; faller.removeAttribute('data-loop'); faller.removeAttribute('style');
+  } else { snd.boom(1); await fallEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'ease-out' }).finished; }
   fallEl.hidden = true; fallEl.className = 'fall';
-  import('./dive.js?v=23').then((m) => m.startDive({ calm, say })).catch(() => {}); // the second scroll dives into each project
-  falling = false; pendingNormal = true; jumped = true; tour.done = false; tour.held = false; tour.pos = 0; tour.resumeAt = performance.now() + 2500;
+  import('./dive.js?v=24').then((m) => m.startDive({ calm, say })).catch(() => {}); // the second scroll dives into each project
+  falling = false; pendingNormal = glitchAll(); jumped = true; tour.done = false; tour.held = false; tour.pos = 0; tour.resumeAt = performance.now() + 2500;
   say('Phew. Home again.', 3200);
 }
 $('#jumpBtn').addEventListener('click', quickJump);
@@ -1355,11 +1269,11 @@ try {
   root.classList.add('no-webgl');
 }
 
-// A refresh arrives glitching, then settles. It starts once the 3D scene is ready, so the effect is not cut short.
+// With glitches on everywhere, a refresh arrives glitching, then settles. It starts once the 3D scene is ready, so the effect is not cut short.
 engine?.setPixelated(root.dataset.world === 'pixel');
 engineReady = true;
 engine?.setPaused(isLoopWorld(root.dataset.world) || isStd());
-if (root.dataset.reload && !calm() && !(isStd() && STD.stay)) requestAnimationFrame(() => glitch(1700, '', null, root.dataset.world));
+if (root.dataset.reload && glitchAll() && !calm() && !(isStd() && STD.stay)) requestAnimationFrame(() => glitch(1700, '', null, root.dataset.world));
 
 /* =========================================================
    Engine implementation

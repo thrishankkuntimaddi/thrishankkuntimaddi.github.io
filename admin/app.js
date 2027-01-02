@@ -6,11 +6,11 @@
 import { loadSDK, loadAuth, OWNER, KINDS } from '../lib/firebase.js?v=2';
 import { loadEngine, toSVG, download, toText, resumeFontCSS } from '../lib/resume.js?v=1';
 import { SEED } from '../lib/resume-seed.js?v=1';
-import { initWebsite } from './website.js?v=5';
+import { initWebsite } from './website.js?v=6';
 import { initDevices, forgetThisDevice } from './devices.js?v=2';
 import { unlock, watchAway, lockOn, lockAvailable, setUpLock, removeLock } from './lock.js?v=1';
-import { initContent } from './content.js?v=2';
-import { initReports, showReports } from './reports.js?v=3';
+import { initContent } from './content.js?v=3';
+import { initReports, showReports } from './reports.js?v=4';
 import { initLinks, showLinks } from './links.js?v=1';
 import { initUpdates } from './update.js?v=1';
 import { isPdf, fileToB64, split, b64ToBytes, bytesToBlob, pageCount, renderInto, saveBlob, MAX_BYTES } from '../lib/resume-pdf.js?v=1';

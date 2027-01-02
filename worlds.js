@@ -1,17 +1,17 @@
 /* =========================================================
-   All 31 universes. The first five restyle the light page
+   All 32 universes. The first five restyle the light page
    (style.css); the 22 from the endless loop turn the page dark
-   with their scene drawn behind it (worldbg.js); the last four
-   are the signature looks. The 26 after the first five are each
+   with their scene drawn behind it (worldbg.js); the last five
+   are the signature looks. The 27 after the first five are each
    designed as a whole website in design.css.
    Generated from one table, with the matching tokens in
    style.css ("The 22 loop universes as page themes").
    ========================================================= */
 export const BASE = ['paper', 'pixel', 'sketch', 'blueprint', 'news'];
 export const LOOP = ["core", "space", "future", "robots", "rage", "joy", "sad", "retro", "music", "paint", "box", "village", "city", "sky", "water", "fire", "ice", "brick", "racer", "noir", "glitch", "mars"];
-// The four signature looks, also whole-site universes (design.css). Liquid Glass, Unslop and
-// Unsloped are light pages; Monolith Gloss is dark.
-export const KITS = ['liquid', 'monolith', 'unslop', 'unsloped'];
+// The five signature looks, also whole-site universes (design.css). Liquid Glass, Unslop,
+// Unsloped and Manual are light pages; Monolith Gloss is dark.
+export const KITS = ['liquid', 'monolith', 'unslop', 'unsloped', 'manual'];
 // The standard universe: the calm, premium design every visit opens on (standard.css). Light by day,
 // dark by night (6 pm – 6 am, the visitor's local time). Every refresh after the first open moves on to
 // another universe with a glitch.
@@ -28,7 +28,7 @@ export const stdNight = (d = new Date()) => {
 export const ALL = [STANDARD].concat(BASE, LOOP, KITS);
 // Universes the design engine (design.css) styles as a whole website: all but the first five.
 export const DESIGNED = [STANDARD].concat(LOOP, KITS);
-export const NAMES = { standard: 'Standard', paper: 'Paper', pixel: 'Pixel', sketch: 'Sketch', blueprint: 'Blueprint', news: 'Newsprint', core: "The Core", space: "Deep space", future: "Year 3000", robots: "Robot republic", rage: "Rage", joy: "Pure joy", sad: "The rain", retro: "Retro 1986", music: "The beat", paint: "Paint", box: "Box world", village: "The village", city: "Night city", sky: "Open sky", water: "The deep", fire: "Fire", ice: "Ice", brick: "Brick world", racer: "Toy racer", noir: "Noir", glitch: "The glitch", mars: "Planet fall", liquid: "Liquid Glass", monolith: "Monolith Gloss", unslop: "Unslop", unsloped: "Unsloped" };
+export const NAMES = { standard: 'Standard', paper: 'Paper', pixel: 'Pixel', sketch: 'Sketch', blueprint: 'Blueprint', news: 'Newsprint', core: "The Core", space: "Deep space", future: "Year 3000", robots: "Robot republic", rage: "Rage", joy: "Pure joy", sad: "The rain", retro: "Retro 1986", music: "The beat", paint: "Paint", box: "Box world", village: "The village", city: "Night city", sky: "Open sky", water: "The deep", fire: "Fire", ice: "Ice", brick: "Brick world", racer: "Toy racer", noir: "Noir", glitch: "The glitch", mars: "Planet fall", liquid: "Liquid Glass", monolith: "Monolith Gloss", unslop: "Unslop", unsloped: "Unsloped", manual: 'Manual' };
 export const COPY = {
   standard:  { h2: 'Software engineer,', h3: '<em>backend</em> first.', cta: 'Selected work', work: 'Selected work', poelys: 'Poelys, my studio', more: 'Also built', about: 'About', contact: 'Have a system worth building? <em>Let’s talk.</em>' },
   paper:     { h2: 'I build the <em>whole thing</em>', h3: 'from socket to pixel.', cta: 'See my projects', work: 'Projects', poelys: 'Poelys', more: 'More work', about: 'About me', contact: "Let's build something <em>people love</em>." },
@@ -62,6 +62,7 @@ export const COPY = {
   monolith:  { h2: 'I build <em>systems</em>', h3: 'solid underneath, polished on top.', cta: 'See the work', work: 'Work', poelys: 'Poelys, the studio', more: 'Other work', about: 'About', contact: 'Have a product to build? <em>Let’s talk.</em>' },
   unslop:    { h2: 'I design and build <em>software</em>', h3: 'for people who use them every day.', cta: 'See my projects', work: 'Projects', poelys: 'Poelys, my studio', more: 'More work', about: 'About me', contact: 'Building something people use daily? <em>Write to me.</em>' },
   unsloped:  { h2: 'I keep a careful <em>ledger</em>', h3: 'of everything I ship.', cta: 'Open the book', work: 'Projects, page one', poelys: 'Poelys, the studio', more: 'More entries', about: 'About the keeper', contact: 'Open a new page <em>with me</em>.' },
+  manual:    { h2: 'I build <em>software</em>', h3: 'that needs no manual.', cta: 'Start at step 1', work: 'Four projects, step by step', poelys: 'Where it’s made: Poelys', more: 'Also in the box', about: 'About the maker', contact: 'Need something built? <em>Write to me.</em>' },
 };
 export const isLoopWorld = (id) => LOOP.includes(id);
 /** A dark page: the 22 loop universes and Monolith Gloss. */

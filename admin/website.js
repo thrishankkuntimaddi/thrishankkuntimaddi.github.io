@@ -3,7 +3,7 @@
    Saved to site/config as JSON (public read, owner write).
    ========================================================= */
 import { DEFAULTS, withDefaults, effective, encodePreview } from '../lib/site-config.js?v=5';
-import { STANDARD, BASE, LOOP, KITS, NAMES, isDarkWorld } from '../worlds.js?v=25';
+import { STANDARD, BASE, LOOP, KITS, NAMES, isDarkWorld } from '../worlds.js?v=26';
 import { OCCASIONS } from '../content.js?v=27';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -14,7 +14,7 @@ const EDITIONS = { morning: 'Coral (morning)', noon: 'Sky (noon)', dusk: 'Lilac 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MOTION = [
   ['calm', 'Calm mode for everyone', 'No auto-scroll, glitches or moving parts.', true],
-  ['glitch', 'Glitches', 'Screen tearing between universes.'],
+  ['glitch', 'Glitches', 'Screen tearing at the bottom of the page.'],
   ['tour', 'Auto-tour', 'The page scrolling itself.'],
   ['sound', 'Sound', 'Glitch, game and Pip sounds (after a tap).'],
   ['season', 'Seasonal effects', 'Leaves, snow, petals, fireflies.'],
@@ -82,7 +82,7 @@ function draw() {
   h.push(`<section class="card ws std-card"><h2>Standard design <small>the calm, premium look every visit opens on</small></h2><div class="card-body">
     <div class="std-tiles">${tiles}</div>
     ${sw('theme.standardFirst', c.theme.standardFirst !== false, 'Open every visit on Standard', 'Off: the first open follows the time of day through the universes ticked under Look.')}
-    ${sw('standard.stay', !!sd.stay, 'Stay on Standard when visitors refresh', 'Off: every refresh glitches into another universe.')}
+    ${sw('standard.stay', !!sd.stay, 'Stay on Standard when visitors refresh', 'Off: every refresh opens another universe.')}
     <p class="legend"><b>Tone</b></p>
     <div class="ws-chips">${[['auto', 'Automatic (light by day, dark 6 pm – 6 am)'], ['light', 'Always light'], ['dark', 'Always dark']].map(([v, n]) => `<label class="ws-chip"><input type="radio" name="stdTone" data-p="standard.tone" value="${v}" ${(sd.tone || 'auto') === v ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div>
     <p class="legend"><b>Accent</b> <small>the seal, links and highlighted words</small></p>
