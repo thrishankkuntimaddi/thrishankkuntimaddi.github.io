@@ -3,7 +3,7 @@
    Saved to site/content (public read, owner write) and
    applied on the site by lib/content-live.js.
    ========================================================= */
-import { PROJECTS_SEED } from '../lib/projects-seed.js?v=26';
+import { PROJECTS_SEED } from '../lib/projects-seed.js?v=27';
 import { TEXT_SEED } from '../lib/text-seed.js?v=28';
 import { STORIES, ASK, ASK_SUGGEST, CHANGELOG } from '../content.js?v=27';
 import { keypad } from '../lib/content-live.js?v=25';

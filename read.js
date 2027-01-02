@@ -6,7 +6,7 @@
    site/resume (or a tailored link's resume), site/content.
    ========================================================= */
 import { loadContent } from './lib/content-live.js?v=25';
-import { PROJECTS_SEED } from './lib/projects-seed.js?v=26';
+import { PROJECTS_SEED } from './lib/projects-seed.js?v=27';
 import { readPublic } from './lib/firebase.js?v=2';
 import { loadLink, linkResume, linkPdfB64, helloNote } from './lib/tailored.js?v=1';
 import { drawKind } from './lib/kind-wall.js?v=1';
